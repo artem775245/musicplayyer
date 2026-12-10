@@ -217,9 +217,13 @@
       background: linear-gradient(180deg, rgba(9,14,20,.55), rgba(9,14,20,.9)), radial-gradient(400px 150px at 50% 100%, rgba(39,148,124,.12), transparent 75%);
     }
     .visualizer-frame::before { position: absolute; inset: 0; z-index: 1; content: ""; pointer-events: none; opacity: .48; background: repeating-linear-gradient(to bottom, transparent 0, transparent 24px, rgba(165,190,205,.045) 25px); }
-    #visualizer { display: block; width: 100%; height: 100%; }
+    #visualizer, #shaderCanvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    #visualizer { z-index: 0; opacity: 1; visibility: visible; }
+    #shaderCanvas { z-index: 0; opacity: 0; visibility: hidden; transition: opacity .22s; }
+    .visualizer-shell.webgl-active #visualizer { opacity: 0; visibility: hidden; }
+    .visualizer-shell.webgl-active #shaderCanvas { opacity: 1; visibility: visible; }
     .visualizer-shell { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-    .viz-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .viz-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; min-width: 0; }
     .viz-mode-switch { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid rgba(159,180,202,.12); border-radius: 9px; background: rgba(6,10,17,.52); }
     .viz-mode-button, .viz-fullscreen-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 25px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px; color: #8695a1; background: transparent; font: inherit; font-size: 7px; font-weight: 850; letter-spacing: .07em; white-space: nowrap; cursor: pointer; transition: color .16s, background .16s, border-color .16s, box-shadow .16s; }
     .viz-mode-button:hover, .viz-fullscreen-button:hover { color: #e8f7f4; background: rgba(255,255,255,.045); }
@@ -227,14 +231,22 @@
     .visualizer-shell.is-psychedelic .visualizer-frame { border-color: rgba(190,92,255,.34); box-shadow: inset 0 0 32px rgba(130,44,255,.09), 0 0 20px rgba(222,50,255,.07); }
     .visualizer-shell.is-psychedelic .viz-mode-button.active { border-color: rgba(199,94,255,.42); color: #f1c5ff; background: rgba(167,63,255,.16); box-shadow: inset 0 0 12px rgba(223,67,255,.08); }
     .viz-mode-button small { color: #9a8ed7; font-size: 6px; letter-spacing: .04em; }
+    .shader-scenes { display: none; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 3px; border: 1px solid rgba(188,103,255,.22); border-radius: 9px; background: rgba(19,8,34,.62); }
+    .visualizer-shell.is-psychedelic.shader-ready:fullscreen .shader-scenes { display: flex; }
+    .visualizer-shell.is-psychedelic.shader-ready:-webkit-full-screen .shader-scenes { display: flex; }
+    .shader-scene-button { flex: 1 1 130px; min-height: 25px; padding: 4px 8px; border: 1px solid transparent; border-radius: 6px; color: #9f91b0; background: transparent; font: inherit; font-size: 7px; font-weight: 800; letter-spacing: .035em; line-height: 1.15; white-space: normal; text-align: center; cursor: pointer; transition: all .16s; }
+    .shader-scene-button:hover { color: #f0d4ff; background: rgba(201,85,255,.08); }
+    .shader-scene-button.active { border-color: rgba(194,94,255,.35); color: #f3caff; background: rgba(179,58,255,.15); box-shadow: inset 0 0 10px rgba(235,73,255,.06); }
     .viz-fullscreen-button { border-color: var(--line); color: #a5b3bc; background: rgba(255,255,255,.025); }
     .viz-fullscreen-button svg { width: 12px; height: 12px; }
-    .visualizer-shell:fullscreen { display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; width: 100vw; height: 100vh; padding: 18px 24px; background: #05030d; }
-    .visualizer-shell:-webkit-full-screen { display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; width: 100vw; height: 100vh; padding: 18px 24px; background: #05030d; }
-    .visualizer-shell:fullscreen .visualizer-frame { flex: 1; height: auto; min-height: 0; border-radius: 15px; }
-    .visualizer-shell:-webkit-full-screen .visualizer-frame { flex: 1; height: auto; min-height: 0; border-radius: 15px; }
-    .visualizer-shell:fullscreen .viz-toolbar { flex: 0 0 auto; }
-    .visualizer-shell:-webkit-full-screen .viz-toolbar { flex: 0 0 auto; }
+    .visualizer-shell:fullscreen { position: relative; display: block; overflow: hidden; box-sizing: border-box; width: 100vw; height: 100vh; padding: 0; background: #05030d; }
+    .visualizer-shell:-webkit-full-screen { position: relative; display: block; overflow: hidden; box-sizing: border-box; width: 100vw; height: 100vh; padding: 0; background: #05030d; }
+    .visualizer-shell:fullscreen .visualizer-frame { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; }
+    .visualizer-shell:-webkit-full-screen .visualizer-frame { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; }
+    .visualizer-shell:fullscreen .viz-toolbar { position: absolute; z-index: 4; top: 42px; right: 12px; left: 12px; justify-content: center; padding: 5px; border: 1px solid rgba(196,132,255,.2); border-radius: 12px; background: rgba(5,4,18,.56); backdrop-filter: blur(10px); }
+    .visualizer-shell:-webkit-full-screen .viz-toolbar { position: absolute; z-index: 4; top: 42px; right: 12px; left: 12px; justify-content: center; padding: 5px; border: 1px solid rgba(196,132,255,.2); border-radius: 12px; background: rgba(5,4,18,.56); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .visualizer-shell.is-psychedelic.shader-ready:fullscreen .shader-scenes { flex: 1 1 100%; box-sizing: border-box; width: 100%; max-width: 900px; margin: 0 auto; }
+    .visualizer-shell.is-psychedelic.shader-ready:-webkit-full-screen .shader-scenes { flex: 1 1 100%; box-sizing: border-box; width: 100%; max-width: 900px; margin: 0 auto; }
     .viz-labels { position: absolute; z-index: 2; top: 10px; left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
     .viz-labels span { color: #70808b; font-size: 7px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
     .viz-labels span:last-child { color: #667681; font-variant-numeric: tabular-nums; }
@@ -302,6 +314,12 @@
     .eq-slider::-moz-range-thumb { width: 8px; height: 8px; border: 2px solid #d7fff2; border-radius: 50%; background: #47e7b5; box-shadow: 0 0 9px rgba(87,242,192,.38); }
     .eq-freq { margin-top: 2px; color: #81909b; font-size: 8px; font-variant-numeric: tabular-nums; }
     .eq-unit { margin-top: 2px; color: #53616d; font-size: 6px; letter-spacing: .1em; text-transform: uppercase; }
+    .eq-auto-indicator { position: absolute; z-index: 1; top: 50%; left: 50%; display: block; width: 8px; height: 0; border-radius: 999px; opacity: 0; transform: translateX(-50%); pointer-events: none; transition: opacity .1s; }
+    .eq-auto-indicator.positive { background: rgba(87,242,192,.43); box-shadow: 0 0 9px rgba(87,242,192,.28); }
+    .eq-auto-indicator.negative { background: rgba(255,174,111,.43); box-shadow: 0 0 9px rgba(255,153,91,.25); }
+    .eq-auto-indicator::after { position: absolute; left: 50%; width: 12px; height: 3px; border-radius: 3px; content: ""; transform: translateX(-50%); }
+    .eq-auto-indicator.positive::after { top: -2px; background: rgba(127,255,218,.85); }
+    .eq-auto-indicator.negative::after { bottom: -2px; background: rgba(255,190,130,.85); }
 
     .dsp-panel { padding: 14px 18px 15px; }
     .dsp-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -316,6 +334,24 @@
     .ab-switch-state { min-width: 60px; padding: 6px 8px; border: 1px solid rgba(87,242,192,.2); border-radius: 7px; color: #b8ffe8; background: rgba(87,242,192,.1); font-size: 7px; font-weight: 950; letter-spacing: .08em; text-align: center; }
     .power-toggle.off .ab-switch-state { border-color: rgba(172,185,195,.2); color: #d4d9de; background: rgba(255,255,255,.055); }
     .power-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .auto-soul-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(134,150,180,.16); border-radius: 11px; background: linear-gradient(105deg, rgba(135,149,255,.07), rgba(87,242,192,.035)); transition: border-color .18s, background .18s; }
+    .auto-soul-row.is-on { border-color: rgba(87,242,192,.32); background: linear-gradient(105deg, rgba(87,242,192,.085), rgba(135,149,255,.055)); }
+    .auto-soul-info { min-width: 0; }
+    .auto-soul-title { display: flex; align-items: center; gap: 8px; color: #d7e4e5; font-size: 9px; font-weight: 950; letter-spacing: .09em; }
+    .auto-soul-title small { color: #99a8b0; font-size: 8px; font-weight: 700; letter-spacing: .015em; }
+    .auto-soul-led { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #64717c; box-shadow: 0 0 0 3px rgba(117,130,142,.08); transition: background .18s, box-shadow .18s; }
+    .auto-soul-row.is-on .auto-soul-led { background: var(--mint); box-shadow: 0 0 9px rgba(87,242,192,.65), 0 0 0 3px rgba(87,242,192,.1); }
+    .auto-soul-caption { margin: 4px 0 0 14px; color: #72818d; font-size: 7px; letter-spacing: .035em; }
+    .auto-soul-controls { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: 0 0 auto; }
+    .auto-soul-status { color: #7f8c98; font-size: 7px; font-weight: 850; letter-spacing: .07em; text-align: right; white-space: nowrap; }
+    .auto-soul-row.is-on .auto-soul-status { color: #80dcbf; }
+    .auto-soul-switch { position: relative; display: inline-flex; align-items: center; justify-content: flex-end; width: 67px; height: 29px; padding: 0 7px 0 25px; border: 1px solid rgba(151,166,179,.24); border-radius: 999px; color: #93a0aa; background: rgba(6,10,15,.62); cursor: pointer; transition: color .18s, border-color .18s, background .18s, box-shadow .18s; }
+    .auto-soul-switch:hover { border-color: rgba(87,242,192,.36); }
+    .auto-soul-switch[aria-pressed="true"] { justify-content: flex-start; padding: 0 25px 0 7px; border-color: rgba(87,242,192,.48); color: #06140f; background: linear-gradient(135deg, #70ffd0, #35d9a8); box-shadow: 0 0 15px rgba(49,222,170,.14); }
+    .auto-soul-switch-state { min-width: 26px; font-size: 7px; font-weight: 950; letter-spacing: .08em; text-align: center; }
+    .auto-soul-knob { position: absolute; top: 4px; left: 4px; width: 19px; height: 19px; border: 1px solid rgba(226,237,240,.25); border-radius: 50%; background: linear-gradient(145deg, #aab5bd, #697681); box-shadow: 0 2px 5px rgba(0,0,0,.35); transition: left .18s, background .18s, box-shadow .18s; }
+    .auto-soul-switch[aria-pressed="true"] .auto-soul-knob { left: 42px; border-color: rgba(255,255,255,.7); background: #effff9; box-shadow: 0 0 8px rgba(255,255,255,.55), 0 2px 5px rgba(0,0,0,.2); }
+    .auto-soul-switch:focus-visible { outline: 2px solid rgba(87,242,192,.75); outline-offset: 2px; }
     .dsp-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 9px; margin-top: 13px; }
     .effect-control { min-width: 0; padding: 10px 11px 9px; border: 1px solid rgba(159,180,202,.1); border-radius: 10px; background: rgba(4,8,13,.24); }
     .effect-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -370,6 +406,15 @@
       .eq-panel, .dsp-panel { padding: 13px 12px; }
       .dsp-head { align-items: flex-start; }
       .power-toggle { width: 100%; justify-content: space-between; }
+      .auto-soul-row { align-items: flex-start; gap: 7px; padding: 9px 8px; }
+      .auto-soul-title { flex-wrap: wrap; gap: 5px; font-size: 8px; }
+      .auto-soul-title small { font-size: 7px; }
+      .auto-soul-caption { max-width: 170px; margin-left: 11px; font-size: 6px; line-height: 1.4; }
+      .auto-soul-controls { align-items: flex-end; flex-direction: column-reverse; gap: 6px; }
+      .auto-soul-status { font-size: 6px; }
+      .auto-soul-switch { width: 63px; height: 27px; }
+      .auto-soul-switch[aria-pressed="true"] .auto-soul-knob { left: 38px; }
+      .auto-soul-knob { top: 3px; width: 19px; height: 19px; }
       .mini-chip { min-height: 20px; padding: 0 6px; font-size: 6px; }
       .track-hero { gap: 12px; min-height: 86px; margin: 12px 0; }
       .cover-frame { width: 76px; height: 76px; border-radius: 11px; }
@@ -383,8 +428,8 @@
       .viz-mode-switch { gap: 2px; padding: 2px; }
       .viz-mode-button, .viz-fullscreen-button { min-height: 24px; padding: 0 7px; font-size: 6px; }
       .viz-mode-button small { font-size: 5px; }
-      .visualizer-shell:fullscreen { padding: 12px; }
-      .visualizer-shell:-webkit-full-screen { padding: 12px; }
+      .visualizer-shell:fullscreen { padding: 0; }
+      .visualizer-shell:-webkit-full-screen { padding: 0; }
       .control-strip { gap: 5px; }
       .transport { gap: 4px; }
       .control-right { gap: 0; }
@@ -416,7 +461,7 @@
         </div>
         <div>
           <div class="brand-title">NEON<span>//</span>AUDIO LAB</div>
-          <div class="brand-caption">Apple · Archive · Live capture · V1.4</div>
+          <div class="brand-caption">Apple · Archive · Live capture · V1.6</div>
         </div>
       </div>
       <div class="top-right">
@@ -520,12 +565,18 @@
             <div class="visualizer-frame" id="visualizerFrame">
               <div class="viz-labels"><span>Real-time spectrum / FFT</span><span id="vizMode">4096 · logarithmic</span></div>
               <canvas id="visualizer" aria-label="Живой спектральный анализатор"></canvas>
+              <canvas id="shaderCanvas" aria-hidden="true"></canvas>
               <div class="frequency-labels"><span>30 Hz</span><span>125 Hz</span><span>500 Hz</span><span>2 kHz</span><span>8 kHz</span><span>20 kHz</span></div>
             </div>
             <div class="viz-toolbar" aria-label="Настройки визуализатора">
               <div class="viz-mode-switch" role="group" aria-label="Режим визуализатора">
                 <button class="viz-mode-button active" id="spectrumModeButton" type="button" aria-pressed="true">Спектр</button>
-                <button class="viz-mode-button" id="psychedelicModeButton" type="button" aria-pressed="false" title="Психоделик (Acid / Plasma), пульсация баса 30–90 Hz"><span>Психоделик</span><small>(Acid / Plasma)</small></button>
+                <button class="viz-mode-button" id="psychedelicModeButton" type="button" aria-pressed="false" title="WebGL Fragment Shader (GLSL), Acid / Plasma с реакцией баса 30–90 Hz"><span>Психоделик</span><small>WebGL / GLSL</small></button>
+              </div>
+              <div class="shader-scenes" id="shaderScenes" role="group" aria-label="Сцены шейдера">
+                <button class="shader-scene-button active" type="button" data-scene="0" aria-pressed="true">Фрактальный туннель</button>
+                <button class="shader-scene-button" type="button" data-scene="1" aria-pressed="false">Жидкий неон / Плазма</button>
+                <button class="shader-scene-button" type="button" data-scene="2" aria-pressed="false">Кибер-калейдоскоп</button>
               </div>
               <button class="viz-fullscreen-button" id="fullscreenButton" type="button" aria-pressed="false" aria-label="Развернуть визуализатор на весь экран" title="Fullscreen">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -598,6 +649,18 @@
               <span class="ab-switch-state" id="dspToggleText">DSP ON</span>
             </button>
           </div>
+          <div class="auto-soul-row">
+            <div class="auto-soul-info">
+              <div class="auto-soul-title"><span class="auto-soul-led" aria-hidden="true"></span><span>AUTO-SOUL <small>(Динамический EQ)</small></span></div>
+              <div class="auto-soul-caption">Анализ входного спектра · плавная адаптация ~300 ms</div>
+            </div>
+            <div class="auto-soul-controls">
+              <span class="auto-soul-status" id="autoSoulStatus">OFF · BASE EQ</span>
+              <button class="auto-soul-switch" id="autoSoulToggle" type="button" aria-pressed="false" aria-label="Включить AUTO-SOUL — динамический эквалайзер">
+                <span class="auto-soul-switch-state" id="autoSoulState">OFF</span><span class="auto-soul-knob" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
           <div class="dsp-grid">
             <div class="effect-control">
               <div class="effect-top"><span class="effect-name">Bass boost</span><span class="effect-value" id="bassValue">+6.5 dB</span></div>
@@ -644,7 +707,7 @@
       const EQ_FREQUENCIES = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
       const EQ_LABELS = ['31', '62', '125', '250', '500', '1K', '2K', '4K', '8K', '16K'];
       const PRESETS = {
-        'Studio 7D':  [5.5, 6, -1, -2.5, 0, 4, 2.5, 1.5, 4, 5],
+        'Studio 7D':  [5.5, 6, -1, -1.5, 0, 4, 3.5, 6.5, 8.5, 7.5],
         'Flat':       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         'Bass Boost': [4, 5, 4, 2, 0, 0, 0, 0, 0, 0],
         'Club':       [5, 4, 2, 0, -1, 0, 2, 3, 3, 2],
@@ -652,6 +715,7 @@
         'Vocal':      [-3, -2, -1, 2, 4, 4, 3, 2, 1, 0]
       };
       const SETTINGS_STORAGE_KEY = 'neonAudioPlayerSettingsV14';
+      const SHADER_SCENE_LABELS = ['Fractal Tunnel', 'Liquid Neon / Plasma', 'Cyber Kaleidoscope'];
 
       const audio = document.getElementById('audio'); // Web Audio route (CORS-clean sources + local files)
       const nativeAudio = new Audio(); // Native route for Archive files; IA media-node CORS headers are inconsistent
@@ -701,11 +765,17 @@
       const dspToggle = document.getElementById('dspToggle');
       const dspToggleText = document.getElementById('dspToggleText');
       const dspState = document.getElementById('dspState');
+      const autoSoulToggle = document.getElementById('autoSoulToggle');
+      const autoSoulState = document.getElementById('autoSoulState');
+      const autoSoulStatus = document.getElementById('autoSoulStatus');
+      const autoSoulRow = document.querySelector('.auto-soul-row');
       const toast = document.getElementById('toast');
       const canvas = document.getElementById('visualizer');
       const canvasContext = canvas.getContext('2d');
+      const shaderCanvas = document.getElementById('shaderCanvas');
       const vizMode = document.getElementById('vizMode');
       const visualizerShell = document.getElementById('visualizerShell');
+      const shaderSceneButtons = Array.from(document.querySelectorAll('.shader-scene-button'));
       const spectrumModeButton = document.getElementById('spectrumModeButton');
       const psychedelicModeButton = document.getElementById('psychedelicModeButton');
       const fullscreenButton = document.getElementById('fullscreenButton');
@@ -726,13 +796,31 @@
       let waveformData = null;
       let lastLevelMatchUpdate = 0;
       let visualizerMode = 'spectrum';
+      let shaderScene = 0;
+      let shaderGl = null;
+      let shaderProgram = null;
+      let shaderSpectrumTexture = null;
+      let shaderPositionBuffer = null;
+      let shaderUniforms = null;
+      let shaderDpr = 1;
+      let shaderBass = 0;
+      let shaderMid = 0;
+      let shaderHigh = 0;
+      let shaderSpectrumData = new Uint8Array(2048);
       let bassEnergyAverage = 0;
       let bassBeatPulse = 0;
       let lastBassBeatTime = 0;
       let canvasWidth = 0;
       let canvasHeight = 0;
       let activePresetName = 'Studio 7D';
-      const eqValues = EQ_FREQUENCIES.map(() => 0);
+      let autoSoulEnabled = false;
+      let autoSoulLastFrame = 0;
+      let autoSoulLastApply = 0;
+      let autoSoulLastStatusUpdate = 0;
+      let autoSoulStatusDetail = 'WAITING · PLAY AUDIO';
+      const eqValues = EQ_FREQUENCIES.map(() => 0); // User/preset gains only; AUTO-SOUL never mutates these saved values.
+      const autoSoulCurrent = EQ_FREQUENCIES.map(() => 0);
+      const autoSoulTarget = EQ_FREQUENCIES.map(() => 0);
       const eqInputs = [];
 
       const ICONS = {
@@ -756,6 +844,56 @@
         if (Math.abs(n) < 0.05) return '0 dB';
         const clean = Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '');
         return `${n > 0 ? '+' : ''}${clean} dB`;
+      }
+
+      function getEffectiveEqGain(index) {
+        return Math.max(-12, Math.min(12, eqValues[index] + autoSoulCurrent[index]));
+      }
+
+      function updateAutoSoulIndicators() {
+        eqInputs.forEach((entry, index) => {
+          if (!entry.indicator) return;
+          const base = eqValues[index];
+          const effective = getEffectiveEqGain(index);
+          const correction = effective - base;
+          const magnitude = Math.abs(correction);
+          entry.indicator.classList.toggle('positive', correction > 0.02);
+          entry.indicator.classList.toggle('negative', correction < -0.02);
+          if (magnitude < 0.025) {
+            entry.indicator.style.opacity = '0';
+            entry.indicator.style.height = '0';
+            entry.indicator.title = 'AUTO-SOUL · no active correction';
+            entry.input.setAttribute('aria-valuetext', `${formatDb(base)} base EQ`);
+            entry.input.title = `${EQ_FREQUENCIES[index]} Hz · Base ${formatDb(base)}`;
+            return;
+          }
+          const baseY = ((12 - base) / 24) * 100;
+          const effectiveY = ((12 - effective) / 24) * 100;
+          entry.indicator.style.top = `${Math.min(baseY, effectiveY).toFixed(2)}%`;
+          entry.indicator.style.height = `${Math.max(1.3, Math.abs(effectiveY - baseY)).toFixed(2)}%`;
+          entry.indicator.style.opacity = String(Math.min(0.88, 0.38 + magnitude * 0.12));
+          entry.indicator.title = `AUTO-SOUL ${formatDb(correction)} · base ${formatDb(base)} · effective ${formatDb(effective)}`;
+          entry.input.setAttribute('aria-valuetext', `${formatDb(base)} base EQ, AUTO-SOUL ${formatDb(correction)} offset, ${formatDb(effective)} effective`);
+          entry.input.title = `${EQ_FREQUENCIES[index]} Hz · Base ${formatDb(base)} · AUTO-SOUL ${formatDb(correction)} · Effective ${formatDb(effective)}`;
+        });
+      }
+
+      function syncAutoSoulUI() {
+        autoSoulToggle.setAttribute('aria-pressed', String(autoSoulEnabled));
+        autoSoulToggle.setAttribute('aria-label', `${autoSoulEnabled ? 'Выключить' : 'Включить'} AUTO-SOUL — динамический эквалайзер`);
+        autoSoulToggle.title = autoSoulEnabled
+          ? 'AUTO-SOUL анализирует спектр и добавляет плавные коррекции поверх выбранного EQ-пресета.'
+          : 'Включить спектральный анализ и динамические коррекции поверх выбранного EQ-пресета.';
+        autoSoulState.textContent = autoSoulEnabled ? 'ON' : 'OFF';
+        autoSoulStatus.textContent = autoSoulEnabled ? autoSoulStatusDetail : 'OFF · BASE EQ';
+        autoSoulRow.classList.toggle('is-on', autoSoulEnabled);
+      }
+
+      function setAutoSoulStatus(detail, time) {
+        if (detail === autoSoulStatusDetail && time - autoSoulLastStatusUpdate < 250) return;
+        autoSoulStatusDetail = detail;
+        autoSoulLastStatusUpdate = time;
+        if (autoSoulEnabled) autoSoulStatus.textContent = detail;
       }
 
       function showToast(message, isError = false) {
@@ -803,7 +941,10 @@
             markCustomPreset();
             syncDSP();
           });
-          holder.append(input);
+          const indicator = document.createElement('span');
+          indicator.className = 'eq-auto-indicator';
+          indicator.setAttribute('aria-hidden', 'true');
+          holder.append(input, indicator);
           const label = document.createElement('div');
           label.className = 'eq-freq';
           label.textContent = EQ_LABELS[index];
@@ -812,7 +953,7 @@
           unit.textContent = 'Hz';
           band.append(readout, holder, label, unit);
           grid.append(band);
-          eqInputs.push({ input, readout });
+          eqInputs.push({ input, readout, holder, indicator });
         });
       }
 
@@ -882,7 +1023,12 @@
         const restoredCompression = clampSliderValue(settings.compression, 0, 100, 1);
         const restoredAir = clampSliderValue(settings.air, 0, 4, 0.1);
         if (restoredEq.some(value => value === null) || [restoredBass, restoredWidth, restoredCompression, restoredAir].some(value => value === null)) return false;
-        restoredEq.forEach((value, index) => {
+        const preset = settings.preset === 'Custom' || Object.prototype.hasOwnProperty.call(PRESETS, settings.preset)
+          ? settings.preset
+          : 'Custom';
+        // Migrate the old saved Studio 7D selection to its V1.6 curve; manual edits are saved as Custom and restore untouched.
+        const eqToRestore = preset === 'Studio 7D' ? PRESETS['Studio 7D'] : restoredEq;
+        eqToRestore.forEach((value, index) => {
           eqValues[index] = value;
           eqInputs[index].input.value = String(value);
           eqInputs[index].readout.textContent = formatDb(value);
@@ -891,9 +1037,6 @@
         widthSlider.value = String(restoredWidth);
         compressionSlider.value = String(restoredCompression);
         airSlider.value = String(restoredAir);
-        const preset = settings.preset === 'Custom' || Object.prototype.hasOwnProperty.call(PRESETS, settings.preset)
-          ? settings.preset
-          : 'Custom';
         setActivePreset(preset);
         return true;
       }
@@ -1158,7 +1301,7 @@
           headroomValue.textContent = '−4.0 dB';
           return;
         }
-        const boostValues = [...eqValues, Number(airSlider.value), Number(bassSlider.value)];
+        const boostValues = [...eqValues.map((_, index) => getEffectiveEqGain(index)), Number(airSlider.value), Number(bassSlider.value)];
         graph.headroomProbes.forEach((probe, index) => {
           probe.gain.value = boostValues[index] || 0;
           try {
@@ -1235,10 +1378,12 @@
           ? 'Native direct · no limiter'
           : (dspEnabled ? 'Soft limiter · on' : 'Clean reference · −4 dB');
         saveSettings();
+        updateAutoSoulIndicators();
         if (!graph) return;
 
+        // AUTO-SOUL is an ephemeral offset over the saved base/preset gain; eqValues remains the user-facing value.
         // The processing path keeps running behind the selector; the separate dry route is a true effects bypass.
-        graph.eqFilters.forEach((filter, index) => setSmooth(filter.gain, eqValues[index]));
+        graph.eqFilters.forEach((filter, index) => setSmooth(filter.gain, getEffectiveEqGain(index)));
         setSmooth(graph.airShelf.gain, air);
         setSmooth(graph.bassShelf.gain, bass);
         setSmooth(graph.sideWidth.gain, width / 100);
@@ -2085,8 +2230,16 @@
         dspEnabled = !dspEnabled;
         syncDSP();
       });
+      autoSoulToggle.addEventListener('click', () => {
+        autoSoulEnabled = !autoSoulEnabled;
+        if (!autoSoulEnabled) autoSoulTarget.fill(0);
+        autoSoulLastFrame = 0;
+        autoSoulStatusDetail = autoSoulEnabled ? 'WAITING · PLAY AUDIO' : 'OFF · BASE EQ';
+        syncAutoSoulUI();
+      });
       spectrumModeButton.addEventListener('click', () => setVisualizerMode('spectrum'));
       psychedelicModeButton.addEventListener('click', () => setVisualizerMode('psychedelic'));
+      shaderSceneButtons.forEach(button => button.addEventListener('click', () => setShaderScene(button.dataset.scene)));
       fullscreenButton.addEventListener('click', toggleVisualizerFullscreen);
       document.addEventListener('fullscreenchange', () => {
         syncFullscreenButton();
@@ -2105,7 +2258,8 @@
         if (isArchiveDirectTrack()) {
           vizMode.textContent = 'DIRECT · FFT BYPASS';
         } else if (visualizerMode === 'psychedelic') {
-          vizMode.textContent = 'ACID / PLASMA · 30–90 Hz';
+          const engine = shaderProgram ? 'WEBGL · ' : '2D FALLBACK · ';
+          vizMode.textContent = `${engine}${SHADER_SCENE_LABELS[shaderScene].toUpperCase()}`;
         } else {
           vizMode.textContent = '4096 · logarithmic';
         }
@@ -2114,17 +2268,402 @@
       function setVisualizerMode(mode) {
         visualizerMode = mode === 'psychedelic' ? 'psychedelic' : 'spectrum';
         const psychedelic = visualizerMode === 'psychedelic';
+        let webglReady = false;
+        if (psychedelic) webglReady = initializeShaderRenderer();
         spectrumModeButton.classList.toggle('active', !psychedelic);
         psychedelicModeButton.classList.toggle('active', psychedelic);
         spectrumModeButton.setAttribute('aria-pressed', String(!psychedelic));
         psychedelicModeButton.setAttribute('aria-pressed', String(psychedelic));
         visualizerShell.classList.toggle('is-psychedelic', psychedelic);
-        canvas.setAttribute('aria-label', psychedelic ? 'Психоделический Canvas-визуализатор, реактивный бас 30–90 герц' : 'Живой спектральный анализатор');
+        visualizerShell.classList.toggle('webgl-active', psychedelic && webglReady);
+        visualizerShell.classList.toggle('shader-ready', psychedelic && webglReady);
+        canvas.setAttribute('aria-label', psychedelic ? 'WebGL-фрактальный визуализатор, реактивный бас 30–90 герц' : 'Живой спектральный анализатор');
         updateVisualizerModeLabel();
         bassEnergyAverage = 0;
         bassBeatPulse = 0;
         lastBassBeatTime = 0;
         if (canvasContext && canvasWidth && canvasHeight) canvasContext.clearRect(0, 0, canvasWidth, canvasHeight);
+        if (psychedelic && !webglReady) showToast('WebGL недоступен — включён Canvas 2D fallback.', true);
+      }
+
+      function setShaderScene(index) {
+        const scene = Math.max(0, Math.min(2, Math.round(Number(index) || 0)));
+        shaderScene = scene;
+        shaderSceneButtons.forEach(button => {
+          const active = Number(button.dataset.scene) === scene;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        updateVisualizerModeLabel();
+      }
+
+      function initializeShaderRenderer() {
+        if (shaderGl && shaderProgram) return true;
+        let gl = null;
+        try {
+          const options = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' };
+          gl = shaderCanvas.getContext('webgl', options) || shaderCanvas.getContext('experimental-webgl', options);
+        } catch (_) {}
+        if (!gl) return false;
+
+        const vertexSource = `
+          attribute vec2 aPosition;
+          void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }
+        `;
+        let precision = 'mediump';
+        try {
+          const info = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+          if (info && info.precision > 0) precision = 'highp';
+        } catch (_) {}
+        const fragmentSource = `
+          precision ${precision} float;
+          #define TAU 6.28318530718
+          uniform vec2 uResolution;
+          uniform float uBass;
+          uniform float uMid;
+          uniform float uHigh;
+          uniform float uTime;
+          uniform sampler2D uSpectrum;
+          uniform int uScene;
+
+          float hash21(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += vec2(dot(p, p + vec2(45.32)));
+            return fract(p.x * p.y);
+          }
+          float noise2(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            float a = hash21(i);
+            float b = hash21(i + vec2(1.0, 0.0));
+            float c = hash21(i + vec2(0.0, 1.0));
+            float d = hash21(i + vec2(1.0, 1.0));
+            return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+          }
+          float fbm(vec2 p) {
+            float value = 0.0;
+            float amplitude = 0.5;
+            for (int octave = 0; octave < 3; octave++) {
+              value += amplitude * noise2(p);
+              p = mat2(1.62, -1.18, 1.18, 1.62) * p + vec2(0.13, 0.21);
+              amplitude *= 0.5;
+            }
+            return value;
+          }
+          float spectrumAt(float x) {
+            return texture2D(uSpectrum, vec2(clamp(x, 0.0, 1.0), 0.5)).r;
+          }
+          vec2 kaleidoscope(vec2 p, float sides, float rotation) {
+            float radius = length(p);
+            float angle = atan(p.y, p.x) + rotation;
+            float sector = TAU / max(3.0, sides);
+            angle = mod(angle + sector * 0.5, sector) - sector * 0.5;
+            return radius * vec2(cos(angle), sin(angle));
+          }
+          vec3 neonPalette(float t) {
+            float k = fract(t);
+            vec3 violet = vec3(0.53, 0.08, 1.0);
+            vec3 mint = vec3(0.02, 1.0, 0.62);
+            vec3 electric = vec3(0.06, 0.35, 1.0);
+            vec3 magenta = vec3(1.0, 0.035, 0.69);
+            if (k < 0.25) return mix(violet, mint, smoothstep(0.0, 0.25, k));
+            if (k < 0.50) return mix(mint, electric, smoothstep(0.25, 0.50, k));
+            if (k < 0.75) return mix(electric, magenta, smoothstep(0.50, 0.75, k));
+            return mix(magenta, violet, smoothstep(0.75, 1.0, k));
+          }
+
+          vec3 fractalTunnel(vec2 p) {
+            float rotation = uTime * 0.19 + uBass * 0.34;
+            vec2 k = kaleidoscope(p, 7.0 + floor(uHigh * 2.0), rotation);
+            vec2 warp = vec2(
+              sin(k.y * 2.35 + uTime * 0.62) + cos(k.x * 1.75 - uTime * 0.43),
+              cos(k.x * 2.15 + uTime * 0.54) + sin(k.y * 1.65 - uTime * 0.58)
+            );
+            vec2 q = k + warp * (0.18 + uBass * 0.12);
+            vec2 folded = q;
+            for (int i = 0; i < 4; i++) {
+              folded = abs(folded);
+              folded = folded / (dot(folded, folded) + 0.24) - vec2(0.72, 0.64);
+              folded = kaleidoscope(folded, 7.0, rotation * 0.24);
+            }
+            float fractalGlow = 1.0 / (1.0 + dot(folded, folded));
+            float radius = max(length(q), 0.025);
+            float depth = -log(radius) * 2.0 - uTime * 0.72 + uBass * 2.1;
+            float domain = fbm(q * 3.0 + vec2(0.0, uTime * 0.075));
+            float rings = 1.0 - smoothstep(0.04, 0.72, abs(sin(depth * 3.65 + domain * 2.0)));
+            float angle = atan(q.y, q.x);
+            float spokes = 1.0 - smoothstep(0.025, 0.36, abs(sin(angle * 7.0 + domain * 3.3 + uTime * 0.7)));
+            float spectrum = spectrumAt(fract(abs(depth) * 0.036 + uTime * 0.023));
+            float burst = pow(max(0.0, sin(depth * 1.42 - uTime * 2.1)), 6.0) * (0.16 + uBass * 1.35);
+            vec3 color = neonPalette(depth * 0.073 + domain * 0.28 + uTime * 0.014);
+            float energy = 0.12 + rings * 0.62 + spokes * (0.15 + spectrum * 0.42) + fractalGlow * 0.40 + spectrum * 0.24 + burst;
+            return vec3(0.012, 0.004, 0.028) + color * energy;
+          }
+
+          vec3 liquidPlasma(vec2 p) {
+            vec2 warpA = vec2(
+              sin(p.y * 2.0 + uTime * 0.72) + cos(p.x * 1.65 - uTime * 0.47),
+              cos(p.x * 2.15 + uTime * 0.56) + sin(p.y * 1.8 - uTime * 0.63)
+            );
+            vec2 q = p + warpA * (0.30 + uBass * 0.12);
+            vec2 warpB = vec2(sin(q.y * 3.0 - uTime * 0.8), cos(q.x * 2.7 + uTime * 0.65));
+            vec2 r = q + warpB * 0.17;
+            float field = fbm(r * 2.55 + vec2(uTime * 0.11, -uTime * 0.08));
+            float wave = sin((r.x + r.y) * 4.0 + field * 5.0 + uTime * 1.12 + uBass * 2.6);
+            float liquid = 0.5 + 0.5 * sin(wave * 2.0 + field * 3.2 + cos(length(r) * 6.0 - uTime));
+            float spectrum = spectrumAt(fract(0.12 + length(r) * 0.14 + uTime * 0.026));
+            vec3 color = mix(neonPalette(field * 0.72 + uTime * 0.018), neonPalette(liquid * 0.74 + uHigh * 0.16), liquid);
+            float glow = 0.17 + liquid * 0.76 + field * 0.2 + uMid * 0.3 + spectrum * 0.25 + uBass * 0.42;
+            float bassWave = pow(max(0.0, sin(length(r) * 7.0 - uTime * 2.4)), 5.0) * uBass;
+            return vec3(0.011, 0.004, 0.025) + color * (glow + bassWave * 0.8);
+          }
+
+          vec3 cyberKaleidoscope(vec2 p) {
+            float rotation = uTime * 0.16 + sin(uTime * 0.31) * 0.12 + uBass * 0.22;
+            vec2 k = kaleidoscope(p, 8.0 + floor(uMid * 2.0), rotation);
+            float domain = fbm(k * 2.8 + vec2(uTime * 0.07, -uTime * 0.05));
+            float scale = 11.0 + uHigh * 7.0;
+            vec2 grid = k * scale;
+            float gx = 1.0 - smoothstep(0.025, 0.17, abs(fract(grid.x) - 0.5));
+            float gy = 1.0 - smoothstep(0.025, 0.17, abs(fract(grid.y) - 0.5));
+            float lattice = max(gx, gy);
+            float diagonal = 1.0 - smoothstep(0.02, 0.16, abs(fract((grid.x + grid.y) * 0.5 + domain * 0.22) - 0.5));
+            float radius = length(k);
+            float ring = 1.0 - smoothstep(0.025, 0.14, abs(fract(radius * 5.0 - uTime * 0.28 - uBass * 1.2) - 0.5));
+            float spectrum = spectrumAt(fract(radius * 0.21 + uTime * 0.02));
+            float burst = pow(max(0.0, sin(uTime * 2.1 - radius * 8.0)), 8.0) * uBass;
+            vec3 color = neonPalette(atan(k.y, k.x) * 0.12 + domain * 0.34 + uTime * 0.018 + uHigh * 0.14);
+            float energy = 0.13 + lattice * (0.25 + spectrum * 0.55) + diagonal * 0.28 + ring * (0.2 + uBass * 0.6) + burst * 0.85;
+            return vec3(0.011, 0.004, 0.027) + color * energy;
+          }
+
+          void main() {
+            vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution.xy) / max(1.0, uResolution.y);
+            vec3 color;
+            if (uScene == 0) color = fractalTunnel(uv);
+            else if (uScene == 1) color = liquidPlasma(uv);
+            else color = cyberKaleidoscope(uv);
+            color = 1.0 - exp(-max(color, vec3(0.0)) * 1.18);
+            color = pow(max(color, vec3(0.0)), vec3(0.86));
+            gl_FragColor = vec4(color, 1.0);
+          }
+        `;
+
+        const compile = (type, source) => {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            const message = gl.getShaderInfoLog(shader) || 'Unknown GLSL compilation error';
+            gl.deleteShader(shader);
+            throw new Error(message);
+          }
+          return shader;
+        };
+
+        try {
+          const vertexShader = compile(gl.VERTEX_SHADER, vertexSource);
+          const fragmentShader = compile(gl.FRAGMENT_SHADER, fragmentSource);
+          const program = gl.createProgram();
+          gl.attachShader(program, vertexShader);
+          gl.attachShader(program, fragmentShader);
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'GLSL program link failed');
+
+          const uniforms = {
+            position: gl.getAttribLocation(program, 'aPosition'),
+            resolution: gl.getUniformLocation(program, 'uResolution'),
+            bass: gl.getUniformLocation(program, 'uBass'),
+            mid: gl.getUniformLocation(program, 'uMid'),
+            high: gl.getUniformLocation(program, 'uHigh'),
+            time: gl.getUniformLocation(program, 'uTime'),
+            spectrum: gl.getUniformLocation(program, 'uSpectrum'),
+            scene: gl.getUniformLocation(program, 'uScene')
+          };
+          const positionBuffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+          gl.useProgram(program);
+          gl.enableVertexAttribArray(uniforms.position);
+          gl.vertexAttribPointer(uniforms.position, 2, gl.FLOAT, false, 0, 0);
+          gl.disable(gl.DEPTH_TEST);
+          gl.disable(gl.CULL_FACE);
+          gl.disable(gl.BLEND);
+
+          const maxTextureWidth = Number(gl.getParameter(gl.MAX_TEXTURE_SIZE)) || shaderSpectrumData.length;
+          if (shaderSpectrumData.length > maxTextureWidth) shaderSpectrumData = new Uint8Array(Math.max(1, maxTextureWidth));
+          const spectrumTexture = gl.createTexture();
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, spectrumTexture);
+          gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, shaderSpectrumData.length, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, shaderSpectrumData);
+          gl.uniform1i(uniforms.spectrum, 0);
+
+          shaderGl = gl;
+          shaderProgram = program;
+          shaderPositionBuffer = positionBuffer;
+          shaderSpectrumTexture = spectrumTexture;
+          shaderUniforms = uniforms;
+          shaderDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          resizeCanvas();
+          return true;
+        } catch (error) {
+          console.warn('WebGL visualizer initialization failed:', error);
+          shaderGl = null;
+          shaderProgram = null;
+          shaderPositionBuffer = null;
+          shaderSpectrumTexture = null;
+          shaderUniforms = null;
+          return false;
+        }
+      }
+
+      function getFrequencyBandEnergy(lowHz, highHz, analyserActive) {
+        if (!analyserActive || !graph || !frequencyData || !audioContext) return 0;
+        const binHz = audioContext.sampleRate / graph.analyser.fftSize;
+        const first = Math.max(0, Math.floor(lowHz / binHz));
+        const end = Math.min(frequencyData.length, Math.max(first + 1, Math.ceil(highHz / binHz) + 1));
+        let total = 0;
+        let count = 0;
+        for (let bin = first; bin < end; bin += 1) {
+          total += frequencyData[bin] || 0;
+          count += 1;
+        }
+        return count ? total / (count * 255) : 0;
+      }
+
+      function getAnalyserBandDb(lowHz, highHz) {
+        if (!graph || !frequencyData || !audioContext) return -100;
+        const analyser = graph.analyser;
+        const binHz = audioContext.sampleRate / analyser.fftSize;
+        const low = Math.max(binHz, lowHz);
+        const high = Math.min(highHz, audioContext.sampleRate * 0.47);
+        if (high <= low) return -100;
+        const sampleCount = 32;
+        const minDb = Number.isFinite(analyser.minDecibels) ? analyser.minDecibels : -100;
+        const maxDb = Number.isFinite(analyser.maxDecibels) ? analyser.maxDecibels : -30;
+        let power = 0;
+        for (let sample = 0; sample < sampleCount; sample += 1) {
+          const fraction = (sample + 0.5) / sampleCount;
+          const frequency = low * Math.pow(high / low, fraction);
+          const bin = Math.max(1, Math.min(frequencyData.length - 1, Math.round(frequency / binHz)));
+          const db = minDb + (frequencyData[bin] / 255) * (maxDb - minDb);
+          power += Math.pow(10, db / 10);
+        }
+        return 10 * Math.log10(Math.max(1e-12, power / sampleCount));
+      }
+
+      function updateAutoSoulFromAnalyser(time, analyserActive) {
+        const hasLiveInput = Boolean(analyserActive && graph && frequencyData && (captureActive || (!activeAudio.paused && !activeAudio.ended)));
+        let status = 'WAITING · PLAY AUDIO';
+        autoSoulTarget.fill(0);
+
+        if (autoSoulEnabled && hasLiveInput) {
+          const lowMidDb = getAnalyserBandDb(125, 250);
+          const midDb = getAnalyserBandDb(500, 2000);
+          const upperDb = getAnalyserBandDb(4000, 16000);
+          const signalDb = Math.max(lowMidDb, midDb, upperDb);
+          if (signalDb > -82) {
+            const tags = [];
+            const upperVsMid = upperDb - midDb;
+            if (upperVsMid > -9) {
+              const harshDb = 2 + 2 * Math.max(0, Math.min(1, (upperVsMid + 9) / 12));
+              autoSoulTarget[7] = -harshDb;
+              autoSoulTarget[8] = -Math.min(4, harshDb + 0.35);
+              autoSoulTarget[9] = -Math.min(4, harshDb + 0.65);
+              tags.push('TREBLE CUT');
+            } else if (upperVsMid < -18) {
+              const dullness = Math.max(0, Math.min(1, (-18 - upperVsMid) / 12));
+              const liftDb = 1.5 + 0.5 * dullness;
+              autoSoulTarget[7] = 1.5 + 0.35 * dullness;
+              autoSoulTarget[8] = liftDb;
+              autoSoulTarget[9] = 1.5 + 0.4 * dullness;
+              tags.push('AIR LIFT');
+            }
+
+            const lowMidVsMid = lowMidDb - midDb;
+            if (lowMidVsMid > 2) {
+              const mudDb = 2 * Math.max(0, Math.min(1, (lowMidVsMid - 2) / 8));
+              autoSoulTarget[2] = -mudDb;
+              autoSoulTarget[3] = -mudDb;
+              if (mudDb > 0.25) tags.push('MUD CUT');
+            }
+            status = `LIVE · ${tags.length ? tags.join(' + ') : 'BALANCED'}`;
+          } else {
+            status = 'WAITING · LOW LEVEL';
+          }
+        } else if (autoSoulEnabled && activeAudio === nativeAudio) {
+          status = 'WAITING · DIRECT ROUTE';
+        }
+
+        const elapsed = autoSoulLastFrame ? Math.max(0, Math.min(100, time - autoSoulLastFrame)) : 16.7;
+        autoSoulLastFrame = time;
+        const inertia = 1 - Math.exp(-elapsed / 300);
+        let correctionChanged = false;
+        for (let index = 0; index < autoSoulCurrent.length; index += 1) {
+          const previous = autoSoulCurrent[index];
+          autoSoulCurrent[index] += (autoSoulTarget[index] - previous) * inertia;
+          if (Math.abs(autoSoulCurrent[index] - previous) > 0.0004) correctionChanged = true;
+        }
+
+        if (autoSoulEnabled) setAutoSoulStatus(status, time);
+        if (correctionChanged) updateAutoSoulIndicators();
+        if (graph && correctionChanged && (!autoSoulLastApply || time - autoSoulLastApply >= 80)) {
+          graph.eqFilters.forEach((filter, index) => {
+            setSmooth(filter.gain, getEffectiveEqGain(index), audioContext, 0.04);
+          });
+          updateHeadroomCompensation();
+          autoSoulLastApply = time;
+        }
+      }
+
+      function updateShaderAudioTexture(analyserActive) {
+        const bass = getFrequencyBandEnergy(30, 90, analyserActive);
+        const mid = getFrequencyBandEnergy(250, 2000, analyserActive);
+        const high = getFrequencyBandEnergy(4000, 12000, analyserActive);
+        shaderBass += (bass - shaderBass) * (bass > shaderBass ? 0.42 : 0.16);
+        shaderMid += (mid - shaderMid) * (mid > shaderMid ? 0.34 : 0.13);
+        shaderHigh += (high - shaderHigh) * (high > shaderHigh ? 0.32 : 0.12);
+
+        if (!analyserActive || !graph || !frequencyData || !audioContext) {
+          shaderSpectrumData.fill(0);
+          return;
+        }
+        // Upload the AnalyserNode byte spectrum directly; downsample only if the GPU texture limit requires it.
+        if (shaderSpectrumData.length === frequencyData.length) {
+          shaderSpectrumData.set(frequencyData);
+        } else {
+          for (let i = 0; i < shaderSpectrumData.length; i += 1) {
+            const bin = Math.round(i * (frequencyData.length - 1) / Math.max(1, shaderSpectrumData.length - 1));
+            shaderSpectrumData[i] = frequencyData[bin] || 0;
+          }
+        }
+      }
+
+      function drawShaderVisualizer(time, analyserActive) {
+        if (!shaderGl || !shaderProgram || !shaderSpectrumTexture) return;
+        updateShaderAudioTexture(analyserActive);
+        const gl = shaderGl;
+        gl.viewport(0, 0, shaderCanvas.width, shaderCanvas.height);
+        gl.useProgram(shaderProgram);
+        gl.bindBuffer(gl.ARRAY_BUFFER, shaderPositionBuffer);
+        gl.enableVertexAttribArray(shaderUniforms.position);
+        gl.vertexAttribPointer(shaderUniforms.position, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform2f(shaderUniforms.resolution, shaderCanvas.width, shaderCanvas.height);
+        gl.uniform1f(shaderUniforms.bass, shaderBass);
+        gl.uniform1f(shaderUniforms.mid, shaderMid);
+        gl.uniform1f(shaderUniforms.high, shaderHigh);
+        gl.uniform1f(shaderUniforms.time, time * 0.001);
+        gl.uniform1i(shaderUniforms.scene, shaderScene);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, shaderSpectrumTexture);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, shaderSpectrumData.length, 1, gl.LUMINANCE, gl.UNSIGNED_BYTE, shaderSpectrumData);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
       function isVisualizerFullscreen() {
@@ -2300,15 +2839,23 @@
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        shaderDpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const width = Math.max(1, Math.floor(rect.width * dpr));
         const height = Math.max(1, Math.floor(rect.height * dpr));
+        const shaderWidth = Math.max(1, Math.floor(rect.width * shaderDpr));
+        const shaderHeight = Math.max(1, Math.floor(rect.height * shaderDpr));
         if (canvas.width !== width || canvas.height !== height) {
           canvas.width = width;
           canvas.height = height;
         }
+        if (shaderCanvas.width !== shaderWidth || shaderCanvas.height !== shaderHeight) {
+          shaderCanvas.width = shaderWidth;
+          shaderCanvas.height = shaderHeight;
+        }
         canvasWidth = rect.width;
         canvasHeight = rect.height;
         if (canvasContext) canvasContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (shaderGl) shaderGl.viewport(0, 0, shaderCanvas.width, shaderCanvas.height);
       }
 
       function drawRoundBar(context, x, y, width, height, radius) {
@@ -2329,14 +2876,16 @@
           updateABLevelMatch();
           lastLevelMatchUpdate = time;
         }
+        const analyserActive = Boolean(graph && (activeAudio === audio || captureActive));
+        if (analyserActive && frequencyData) graph.analyser.getByteFrequencyData(frequencyData);
+        updateAutoSoulFromAnalyser(time, analyserActive);
         if (!canvasContext || !canvasWidth || !canvasHeight) return;
         const ctx = canvasContext;
         const width = canvasWidth;
         const height = canvasHeight;
-        const analyserActive = Boolean(graph && activeAudio === audio);
-        if (analyserActive && frequencyData) graph.analyser.getByteFrequencyData(frequencyData);
         if (visualizerMode === 'psychedelic') {
-          drawPsychedelicVisualizer(ctx, time, width, height, analyserActive);
+          if (shaderProgram) drawShaderVisualizer(time, analyserActive);
+          else drawPsychedelicVisualizer(ctx, time, width, height, analyserActive);
           return;
         }
         ctx.clearRect(0, 0, width, height);
@@ -2404,6 +2953,7 @@
 
       buildEqualizerUI();
       if (!restoreSettings()) applyPreset('Studio 7D');
+      syncAutoSoulUI();
       updateVolume();
       syncDSP();
       setVisualizerMode('spectrum');
@@ -2415,6 +2965,6 @@
       window.requestAnimationFrame(drawVisualizer);
     })();
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67a8fa9b93ac725',t:'MTc5Njg4ODAwNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67a8fa9b93ac725',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67aa9531b622d77',t:'MTc5Njg4OTA1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67aa9531b622d77',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
