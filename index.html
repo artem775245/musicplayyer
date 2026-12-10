@@ -90,6 +90,14 @@
     .section-kicker { margin: 0; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
     .api-pill { min-height: 27px; padding: 0 9px; font-size: 8px; }
     .api-pill .led { width: 5px; height: 5px; }
+    .source-switch { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin: 0 0 7px; }
+    .source-tab { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 40px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 9px; color: #82909c; background: rgba(255,255,255,.018); text-align: left; cursor: pointer; transition: border-color .16s, background .16s, color .16s; }
+    .source-tab:hover { border-color: rgba(87,242,192,.24); color: #dce9e9; }
+    .source-tab.active { border-color: rgba(87,242,192,.34); color: var(--mint); background: linear-gradient(120deg, rgba(87,242,192,.09), rgba(87,242,192,.025)); }
+    .source-tab span { font-size: 9px; font-weight: 800; letter-spacing: .04em; }
+    .source-tab small { margin-top: 4px; color: #74828e; font-size: 7px; letter-spacing: .035em; }
+    .source-tab.active small { color: #8fb7aa; }
+    .source-caption { margin: 0 2px 8px; color: #72808c; font-size: 8px; line-height: 1.4; }
     .search-form { display: flex; gap: 7px; margin-bottom: 10px; }
     .search-wrap { position: relative; flex: 1; min-width: 0; }
     .search-wrap svg { position: absolute; top: 50%; left: 12px; width: 15px; height: 15px; color: #82909e; transform: translateY(-50%); pointer-events: none; }
@@ -109,13 +117,24 @@
     .search-submit svg { width: 17px; height: 17px; }
     .search-submit.loading svg { opacity: 0; }
     .search-submit.loading::after { position: absolute; width: 15px; height: 15px; border: 2px solid rgba(7,19,15,.25); border-top-color: #07130f; border-radius: 50%; content: ""; animation: spin .7s linear infinite; }
-    .upload-button {
-      display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; height: 39px;
+    .source-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; margin-top: 2px; }
+    .upload-button, .capture-button {
+      display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 49px; padding: 7px 8px;
       border: 1px solid var(--line-strong); border-radius: 10px; color: #dce7e8; background: rgba(255,255,255,.025);
-      font-size: 10px; font-weight: 700; letter-spacing: .02em; cursor: pointer; transition: border-color .18s, background .18s;
+      font-size: 8px; font-weight: 750; line-height: 1.35; letter-spacing: .015em; text-align: center; cursor: pointer; transition: border-color .18s, background .18s, color .18s;
     }
-    .upload-button:hover { border-color: rgba(87,242,192,.42); background: rgba(87,242,192,.055); }
-    .upload-button svg { width: 15px; height: 15px; color: var(--mint); }
+    .upload-button:hover, .capture-button:hover { border-color: rgba(87,242,192,.42); background: rgba(87,242,192,.055); }
+    .upload-button svg, .capture-button > svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--mint); }
+    .capture-button { border-color: rgba(87,242,192,.24); background: linear-gradient(145deg, rgba(87,242,192,.055), rgba(255,255,255,.018)); }
+    .capture-button.active { border-color: rgba(87,242,192,.6); color: #a9ffe0; background: rgba(87,242,192,.11); box-shadow: inset 0 0 16px rgba(87,242,192,.05); }
+    .capture-button:disabled { cursor: wait; opacity: .72; }
+    .capture-button-copy { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+    .capture-button-copy small { color: #80b8a7; font-size: 6px; font-weight: 900; letter-spacing: .16em; }
+    .capture-button.active .capture-button-copy small { color: var(--mint); }
+    .stop-capture-button { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 32px; margin-top: 7px; padding: 6px 10px; border: 1px solid rgba(255,113,134,.27); border-radius: 9px; color: #ff9ba9; background: rgba(255,113,134,.06); font-size: 8px; font-weight: 800; letter-spacing: .06em; cursor: pointer; }
+    .stop-capture-button:hover { border-color: rgba(255,113,134,.55); background: rgba(255,113,134,.1); }
+    .stop-capture-button svg { width: 13px; height: 13px; }
+    .stop-capture-button[hidden] { display: none; }
     .drop-zone {
       display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; margin-top: 8px; padding: 8px 10px;
       border: 1px dashed rgba(157,180,202,.23); border-radius: 11px; color: var(--muted); background: rgba(6,10,15,.28);
@@ -190,6 +209,9 @@
     .track-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
     .track-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border: 1px solid rgba(159,180,202,.12); border-radius: 5px; color: #83909b; background: rgba(255,255,255,.018); font-size: 7px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .track-tag .tiny-led { width: 4px; height: 4px; border-radius: 50%; background: var(--mint); }
+    .track-tag[hidden] { display: none; }
+    a.track-tag { color: #8ddfc3; text-decoration: none; }
+    a.track-tag:hover { border-color: rgba(87,242,192,.35); color: #c9fff0; }
     .visualizer-frame {
       position: relative; height: 143px; overflow: hidden; border: 1px solid rgba(159,180,202,.11); border-radius: 12px;
       background: linear-gradient(180deg, rgba(9,14,20,.55), rgba(9,14,20,.9)), radial-gradient(400px 150px at 50% 100%, rgba(39,148,124,.12), transparent 75%);
@@ -219,6 +241,9 @@
     .icon-button { display: grid; place-items: center; width: 31px; height: 31px; padding: 0; border: 1px solid transparent; border-radius: 9px; color: #95a3ad; background: transparent; cursor: pointer; transition: color .16s, background .16s, border-color .16s; }
     .icon-button:hover { border-color: var(--line); color: #e4eeee; background: rgba(255,255,255,.04); }
     .icon-button svg { width: 17px; height: 17px; }
+    .icon-button:disabled, .play-button:disabled { opacity: .38; cursor: not-allowed; }
+    .icon-button:disabled:hover { border-color: transparent; color: #95a3ad; background: transparent; }
+    .play-button:disabled:hover { transform: none; box-shadow: 0 0 24px rgba(69,233,181,.18), inset 0 1px 0 rgba(255,255,255,.38); }
     .play-button { display: grid; place-items: center; width: 43px; height: 43px; padding: 0 0 0 2px; border: 1px solid rgba(113,255,208,.48); border-radius: 50%; color: #06130f; background: linear-gradient(145deg, #72ffd0, #3cd9aa); box-shadow: 0 0 24px rgba(69,233,181,.18), inset 0 1px 0 rgba(255,255,255,.38); cursor: pointer; transition: transform .16s, box-shadow .16s, filter .16s; }
     .play-button:hover { transform: scale(1.05); box-shadow: 0 0 28px rgba(69,233,181,.3); }
     .play-button svg { width: 17px; height: 17px; }
@@ -226,6 +251,8 @@
     .control-right { display: flex; align-items: center; gap: 17px; }
     .limit-indicator { display: inline-flex; align-items: center; gap: 7px; color: #72808c; font-size: 7px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
     .limit-indicator .led { width: 5px; height: 5px; }
+    .limit-indicator.direct { color: var(--amber); }
+    .limit-indicator.direct .led { background: var(--amber); box-shadow: 0 0 8px rgba(240,187,104,.45); }
     .volume-control { display: flex; align-items: center; gap: 7px; min-width: 170px; }
     .volume-control .icon-button { width: 24px; height: 25px; }
     .volume-control .icon-button svg { width: 15px; height: 15px; }
@@ -358,7 +385,7 @@
         </div>
         <div>
           <div class="brand-title">NEON<span>//</span>AUDIO LAB</div>
-          <div class="brand-caption">Personal listening station · v1.0</div>
+          <div class="brand-caption">Apple previews · Internet Archive · Live capture · v1.2</div>
         </div>
       </div>
       <div class="top-right">
@@ -370,24 +397,44 @@
       <aside class="sidebar panel" aria-label="Музыкальная библиотека">
         <div class="side-heading">
           <p class="section-kicker">Library / источники</p>
-          <div class="api-pill" id="apiBadge" aria-live="polite"><span class="led"></span><span id="apiBadgeText">Audius · ready</span></div>
+          <div class="api-pill online" id="apiBadge" aria-live="polite"><span class="led"></span><span id="apiBadgeText">Sources · ready</span></div>
         </div>
 
+        <div class="source-switch" id="sourceSwitch" role="tablist" aria-label="Источник поиска">
+          <button class="source-tab active" type="button" role="tab" aria-selected="true" data-source="itunes">
+            <span>iTunes</span><small>preview · ~30 сек</small>
+          </button>
+          <button class="source-tab" type="button" role="tab" aria-selected="false" data-source="archive">
+            <span>Internet Archive</span><small>полные записи</small>
+          </button>
+        </div>
+            <div class="source-caption" id="sourceCaption">Apple-каталог · короткие превью, если они доступны для трека.</div>
+
         <form class="search-form" id="searchForm">
-          <label class="sr-only" for="searchInput">Поиск треков в Audius</label>
+          <label class="sr-only" for="searchInput">Поиск треков в Apple iTunes</label>
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <input class="search-input" id="searchInput" type="search" placeholder="Поиск музыки на Audius…" autocomplete="off">
+            <input class="search-input" id="searchInput" type="search" placeholder="Поиск в каталоге Apple…" autocomplete="off">
           </div>
-          <button class="search-submit" id="searchButton" type="submit" aria-label="Найти треки в Audius" title="Искать в Audius">
+          <button class="search-submit" id="searchButton" type="submit" aria-label="Искать выбранный источник" title="Искать в выбранном источнике">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </form>
 
         <input id="fileInput" type="file" accept="audio/*,.flac,.wav,.mp3" multiple hidden>
-        <button class="upload-button" id="chooseFiles" type="button">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Добавить локальные аудиофайлы
+        <div class="source-actions">
+          <button class="upload-button" id="chooseFiles" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Добавить аудиофайл</span>
+          </button>
+          <button class="capture-button" id="captureButton" type="button" aria-pressed="false" aria-label="Захват звука вкладки (Live)" title="Захват звука вкладки (Live)">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8m-4-3.5V21M9 10.8v.1m3-1.8v3.5m3-5v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="capture-button-copy"><span id="captureButtonLabel">Захват звука вкладки</span><small id="captureBadge">LIVE</small></span>
+          </button>
+        </div>
+        <button class="stop-capture-button" id="stopCaptureButton" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8.5h7v7h-7z" fill="currentColor"/></svg>
+          Отключить захват звука
         </button>
         <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Перетащите сюда аудиофайлы или нажмите для выбора">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -397,7 +444,7 @@
         <div class="queue-head">
           <div>
             <h2 class="queue-title">Очередь воспроизведения</h2>
-            <div class="queue-subtitle">Audius + local files</div>
+            <div class="queue-subtitle">Apple previews + archive + local files</div>
           </div>
           <div class="queue-actions">
             <span class="queue-count" id="queueCount">00</span>
@@ -428,17 +475,18 @@
             <div class="track-copy">
               <div class="now-label">Сейчас играет</div>
               <h1 class="now-title" id="nowTitle">Готов к прослушиванию</h1>
-              <div class="now-artist" id="nowArtist">Найдите трек в Audius или добавьте аудиофайл</div>
+              <div class="now-artist" id="nowArtist">Найдите превью Apple, полную запись в Archive.org или добавьте файл</div>
               <div class="track-tags">
                 <span class="track-tag" id="trackSourceTag"><span class="tiny-led"></span> ОЖИДАНИЕ</span>
                 <span class="track-tag" id="sampleRateBadge">DSP · STANDBY</span>
-                <span class="track-tag">SAFETY LIMITER</span>
+                <span class="track-tag" id="limiterTag">SAFETY LIMITER</span>
+                <a class="track-tag source-link" id="trackSourceLink" target="_blank" rel="noopener noreferrer" hidden>OPEN SOURCE ↗</a>
               </div>
             </div>
           </div>
 
           <div class="visualizer-frame">
-            <div class="viz-labels"><span>Real-time spectrum / FFT</span><span>4096 · logarithmic</span></div>
+            <div class="viz-labels"><span>Real-time spectrum / FFT</span><span id="vizMode">4096 · logarithmic</span></div>
             <canvas id="visualizer" aria-label="Живой спектральный анализатор"></canvas>
             <div class="frequency-labels"><span>30 Hz</span><span>125 Hz</span><span>500 Hz</span><span>2 kHz</span><span>8 kHz</span><span>20 kHz</span></div>
           </div>
@@ -461,7 +509,7 @@
               </button>
             </div>
             <div class="control-right">
-              <div class="limit-indicator"><span class="led"></span> Peak guard · on</div>
+              <div class="limit-indicator" id="peakIndicator"><span class="led"></span><span id="peakIndicatorText">Peak guard · on</span></div>
               <div class="volume-control">
                 <button class="icon-button" id="muteButton" type="button" aria-label="Выключить звук" title="Mute / unmute">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -525,8 +573,8 @@
     </div>
 
     <footer class="app-footer">
-      <span>Web Audio API · browser-native decoding · локальные файлы не отправляются на сервер</span>
-      <span>Audius read-only stream · исходное качество зависит от доступного трека</span>
+      <span>Web Audio API · локальные файлы не отправляются на сервер · Archive direct route bypasses Web Audio DSP</span>
+      <span>Apple previews provided courtesy of iTunes · Archive.org rights/availability vary by item</span>
     </footer>
   </div>
 
@@ -537,9 +585,9 @@
     (() => {
       'use strict';
 
-      // Публичные read-only GET-запросы Audius; app_name идентифицирует клиент, API-ключ не встраивается.
-      const API_BASE = 'https://api.audius.co';
-      const APP_NAME = 'neon_audio_lab';
+      // Apple Search API supports JSONP for browser-side cross-origin queries; Archive JSON APIs use ordinary CORS fetch.
+      const ITUNES_API = 'https://itunes.apple.com/search';
+      const ARCHIVE_API = 'https://archive.org';
       const EQ_FREQUENCIES = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
       const EQ_LABELS = ['31', '62', '125', '250', '500', '1K', '2K', '4K', '8K', '16K'];
       const PRESETS = {
@@ -550,7 +598,21 @@
         'Vocal':      [-3, -2, -1, 2, 4, 4, 3, 2, 1, 0]
       };
 
-      const audio = document.getElementById('audio');
+      const audio = document.getElementById('audio'); // Web Audio route (CORS-clean sources + local files)
+      const nativeAudio = new Audio(); // Native route for Archive files; IA media-node CORS headers are inconsistent
+      nativeAudio.preload = 'none';
+      nativeAudio.volume = Number(document.getElementById('volumeSlider').value) / 100;
+      let activeAudio = audio;
+      let activeSearchSource = 'itunes';
+      const sourceLink = document.getElementById('trackSourceLink');
+      const sourceCaption = document.getElementById('sourceCaption');
+      const captureButton = document.getElementById('captureButton');
+      const captureButtonLabel = document.getElementById('captureButtonLabel');
+      const captureBadge = document.getElementById('captureBadge');
+      const stopCaptureButton = document.getElementById('stopCaptureButton');
+      const peakIndicator = document.getElementById('peakIndicator');
+      const peakIndicatorText = document.getElementById('peakIndicatorText');
+      const limiterTag = document.getElementById('limiterTag');
       const searchForm = document.getElementById('searchForm');
       const searchInput = document.getElementById('searchInput');
       const searchButton = document.getElementById('searchButton');
@@ -567,6 +629,8 @@
       const engineRate = document.getElementById('engineRate');
       const coverArt = document.getElementById('coverArt');
       const playButton = document.getElementById('playButton');
+      const previousButton = document.getElementById('previousButton');
+      const nextButton = document.getElementById('nextButton');
       const seekBar = document.getElementById('seekBar');
       const currentTimeEl = document.getElementById('currentTime');
       const durationTimeEl = document.getElementById('durationTime');
@@ -582,9 +646,14 @@
       const toast = document.getElementById('toast');
       const canvas = document.getElementById('visualizer');
       const canvasContext = canvas.getContext('2d');
+      const vizMode = document.getElementById('vizMode');
 
       let queue = [];
       let currentIndex = -1;
+      let captureActive = false;
+      let captureStream = null;
+      let captureSource = null;
+      let captureName = '';
       let audioContext = null;
       let graph = null;
       let dspEnabled = true;
@@ -731,7 +800,9 @@
       function createAudioGraph() {
         const context = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'playback' });
         const source = context.createMediaElementSource(audio);
-        let previous = source;
+        const inputMixer = context.createGain();
+        source.connect(inputMixer);
+        let previous = inputMixer;
         const eqFilters = EQ_FREQUENCIES.map((frequency, index) => {
           const filter = context.createBiquadFilter();
           filter.type = index === 0 ? 'lowshelf' : (index === EQ_FREQUENCIES.length - 1 ? 'highshelf' : 'peaking');
@@ -838,7 +909,7 @@
         masterGain.connect(analyser);
         analyser.connect(context.destination);
 
-        return { context, source, eqFilters, bassShelf, compressors, bandGains, sideWidth, limiter, masterGain, analyser };
+        return { context, source, inputMixer, eqFilters, bassShelf, compressors, bandGains, sideWidth, limiter, masterGain, analyser };
       }
 
       async function ensureAudioGraph() {
@@ -868,7 +939,8 @@
         dspToggle.classList.toggle('off', !dspEnabled);
         dspToggle.setAttribute('aria-pressed', String(dspEnabled));
         dspToggleText.textContent = dspEnabled ? 'DSP ON' : 'DSP BYPASS';
-        dspState.textContent = dspEnabled ? 'PROCESSING ACTIVE' : 'EFFECTS BYPASSED · LIMITER ON';
+        const archiveDirect = activeAudio === nativeAudio && currentIndex >= 0 && queue[currentIndex] && queue[currentIndex].kind === 'archive';
+        dspState.textContent = archiveDirect ? 'ARCHIVE DIRECT · DSP BYPASSED' : (dspEnabled ? 'PROCESSING ACTIVE' : 'EFFECTS BYPASSED · LIMITER ON');
         if (!graph) return;
 
         graph.eqFilters.forEach((filter, index) => setSmooth(filter.gain, dspEnabled ? eqValues[index] : 0));
@@ -906,20 +978,21 @@
         if (!queue.length) {
           const empty = document.createElement('div');
           empty.className = 'empty-state';
-          empty.innerHTML = '<div><div class="empty-glyph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2Zm12-2c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2ZM9 9l12-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong>Плейлист пока пуст</strong><span>Найдите музыку в Audius или перетащите сюда локальные файлы.</span></div>';
+          empty.innerHTML = '<div><div class="empty-glyph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2Zm12-2c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2ZM9 9l12-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong>Плейлист пока пуст</strong><span>Найдите превью в Apple, полные аудиозаписи в Archive.org или перетащите сюда файлы.</span></div>';
           trackList.append(empty);
           return;
         }
         queue.forEach((track, index) => {
           const row = document.createElement('button');
           row.type = 'button';
-          row.className = `track-row${index === currentIndex ? ' active' : ''}`;
-          row.setAttribute('aria-current', index === currentIndex ? 'true' : 'false');
+          const isCurrentTrack = index === currentIndex && !captureActive;
+          row.className = `track-row${isCurrentTrack ? ' active' : ''}`;
+          row.setAttribute('aria-current', isCurrentTrack ? 'true' : 'false');
           row.title = `${track.title} — ${track.artist}`;
 
           const order = document.createElement('span');
           order.className = 'row-index';
-          if (index === currentIndex && !audio.paused) {
+          if (index === currentIndex && !captureActive && !activeAudio.paused) {
             order.innerHTML = '<span class="row-eq" aria-hidden="true"><i></i><i></i><i></i></span>';
           } else {
             order.textContent = String(index + 1).padStart(2, '0');
@@ -958,7 +1031,7 @@
           time.textContent = track.duration ? formatTime(track.duration) : '—:—';
           const source = document.createElement('span');
           source.className = 'row-source';
-          source.textContent = track.kind === 'local' ? 'LOCAL' : 'AUDIUS';
+          source.textContent = track.kind === 'local' ? 'LOCAL' : (track.kind === 'archive' ? 'ARCHIVE' : 'APPLE');
           meta.append(time, source);
 
           row.append(order, thumb, copy, meta);
@@ -969,87 +1042,293 @@
 
       function renderTrackInfo(track) {
         nowTitle.textContent = track.title || 'Без названия';
-        nowArtist.textContent = track.artist || (track.kind === 'local' ? 'Локальный файл' : 'Audius creator');
-        sourceBadge.textContent = track.kind === 'local' ? 'LOCAL FILE' : 'AUDIUS STREAM';
-        trackSourceTag.innerHTML = `<span class="tiny-led"></span> ${track.kind === 'local' ? 'LOCAL AUDIO' : 'AUDIUS STREAM'}`;
+        nowArtist.textContent = track.artist || (track.kind === 'local' ? 'Локальный файл' : (track.kind === 'archive' ? 'Internet Archive' : 'Apple Music'));
+        if (track.kind === 'local') {
+          sourceBadge.textContent = 'LOCAL FILE';
+          trackSourceTag.innerHTML = '<span class="tiny-led"></span> LOCAL AUDIO';
+        } else if (track.kind === 'archive') {
+          sourceBadge.textContent = 'ARCHIVE · FULL AUDIO';
+          trackSourceTag.innerHTML = '<span class="tiny-led"></span> INTERNET ARCHIVE';
+        } else {
+          sourceBadge.textContent = 'ITUNES · PREVIEW';
+          trackSourceTag.innerHTML = '<span class="tiny-led"></span> APPLE PREVIEW';
+        }
+        const sourceUrl = track.storeUrl || track.pageUrl || '';
+        if (sourceUrl) {
+          sourceLink.href = sourceUrl;
+          sourceLink.textContent = track.kind === 'itunes' ? 'APPLE MUSIC ↗' : 'ARCHIVE.ORG ↗';
+          sourceLink.hidden = false;
+        } else {
+          sourceLink.hidden = true;
+          sourceLink.removeAttribute('href');
+        }
         renderCover(track);
         document.title = `${track.title || 'Audio'} — NEON / Audio Lab`;
       }
 
-      function audiusStreamUrl(trackId) {
-        const url = new URL(`${API_BASE}/v1/tracks/${encodeURIComponent(trackId)}/stream`);
-        url.searchParams.set('app_name', APP_NAME);
-        return url.toString();
-      }
-
       async function playTrack(index) {
         if (index < 0 || index >= queue.length) return;
-        if (index === currentIndex && audio.src && !audio.ended) {
+        if (captureActive) stopTabCapture(true);
+        if (index === currentIndex && activeAudio.src && !activeAudio.ended) {
           await togglePlayback();
           return;
         }
         const track = queue[index];
+        audio.pause();
+        nativeAudio.pause();
         currentIndex = index;
+        activeAudio = track.kind === 'archive' ? nativeAudio : audio;
         renderTrackInfo(track);
         renderQueue();
         seekBar.value = '0';
         currentTimeEl.textContent = '0:00';
         durationTimeEl.textContent = track.duration ? formatTime(track.duration) : '0:00';
         seekBar.disabled = true;
-        audio.pause();
         try {
-          await ensureAudioGraph();
-          audio.crossOrigin = 'anonymous';
-          audio.src = track.kind === 'local' ? track.objectUrl : audiusStreamUrl(track.id);
-          audio.load();
-          await audio.play();
+          if (track.kind === 'archive') {
+            // IA media nodes do not consistently send CORS headers. Use native media playback so the full file still plays.
+            nativeAudio.removeAttribute('crossorigin');
+            nativeAudio.src = track.audioUrl;
+            nativeAudio.volume = Number(volumeSlider.value) / 100;
+            nativeAudio.load();
+            engineRate.textContent = 'DIRECT';
+            sampleRateBadge.textContent = 'DIRECT · DSP BYPASSED';
+            vizMode.textContent = 'DIRECT · FFT BYPASS';
+            limiterTag.textContent = 'NO LIMITER · DIRECT';
+            peakIndicator.classList.add('direct');
+            peakIndicatorText.textContent = 'Native direct · no limiter';
+            syncDSP();
+            await nativeAudio.play();
+            setApiState('online', 'Archive · full audio');
+            showToast('Internet Archive: полный файл играет напрямую. Для этого источника Web Audio DSP и FFT обходятся из-за непостоянных CORS-заголовков media-узлов.');
+          } else {
+            await ensureAudioGraph();
+            audio.crossOrigin = 'anonymous';
+            audio.volume = 1;
+            audio.src = track.kind === 'local' ? track.objectUrl : track.audioUrl;
+            audio.load();
+            const rate = `${(audioContext.sampleRate / 1000).toFixed(audioContext.sampleRate % 1000 ? 1 : 0)} kHz`;
+            engineRate.textContent = rate;
+            sampleRateBadge.textContent = `${rate} · FLOAT DSP`;
+            vizMode.textContent = '4096 · logarithmic';
+            limiterTag.textContent = 'SAFETY LIMITER';
+            peakIndicator.classList.remove('direct');
+            peakIndicatorText.textContent = 'Peak guard · on';
+            syncDSP();
+            await audio.play();
+            setApiState('online', track.kind === 'local' ? 'Local playback' : 'Apple · preview');
+          }
           updatePlayButton();
-          setApiState('online', track.kind === 'local' ? 'Local playback' : 'Audius · streaming');
         } catch (error) {
           updatePlayButton();
           const message = error && error.message ? error.message : 'Не удалось запустить воспроизведение.';
           showToast(message, true);
-          if (track.kind === 'audius') setApiState('error', 'Stream error');
+          setApiState('error', track.kind === 'local' ? 'Local playback error' : 'Source error');
           console.error('Playback error:', error);
         }
       }
 
       async function togglePlayback() {
+        if (captureActive) return;
         if (currentIndex < 0) {
           if (queue.length) {
             await playTrack(0);
           } else {
-            showToast('Сначала найдите трек в Audius или добавьте аудиофайл.');
+            showToast('Сначала найдите трек или добавьте аудиофайл.');
           }
           return;
         }
-        if (audio.paused) {
+        if (activeAudio.paused) {
           try {
-            await ensureAudioGraph();
-            await audio.play();
+            if (activeAudio === audio) await ensureAudioGraph();
+            await activeAudio.play();
           } catch (error) {
             showToast(error && error.message ? error.message : 'Не удалось возобновить воспроизведение.', true);
           }
         } else {
-          audio.pause();
+          activeAudio.pause();
         }
         updatePlayButton();
       }
 
+      function captureDisplayName(videoTrack) {
+        let label = '';
+        let surface = '';
+        if (videoTrack) {
+          try { label = String(videoTrack.label || '').trim(); } catch (_) {}
+          try { surface = String(videoTrack.getSettings().displaySurface || '').toLowerCase(); } catch (_) {}
+        }
+        const generic = /^(screen|window|browser|chrome tab|entire screen|screen\s*\d+)(\s*:\s*.*)?$/i;
+        if (label && !generic.test(label)) return label;
+        if (surface === 'browser') return 'Захваченная вкладка';
+        if (surface === 'window') return 'Захваченное окно';
+        if (surface === 'monitor') return 'Захваченный экран';
+        return label || 'Захваченная вкладка';
+      }
+
+      function stopTabCapture(silent = false) {
+        if (!captureActive && !captureStream && !captureSource) return;
+        captureActive = false;
+        const stream = captureStream;
+        captureStream = null;
+        if (captureSource) {
+          try { captureSource.disconnect(); } catch (_) {}
+          captureSource = null;
+        }
+        if (stream) stream.getTracks().forEach(track => { try { if (track.readyState !== 'ended') track.stop(); } catch (_) {} });
+        const previousTrack = currentIndex >= 0 ? queue[currentIndex] : null;
+        activeAudio = previousTrack && previousTrack.kind === 'archive' ? nativeAudio : audio;
+        captureName = '';
+        captureButton.disabled = false;
+        captureButton.classList.remove('active');
+        captureButton.setAttribute('aria-pressed', 'false');
+        captureButtonLabel.textContent = 'Захват звука вкладки';
+        captureBadge.textContent = 'LIVE';
+        stopCaptureButton.hidden = true;
+        if (currentIndex >= 0 && queue[currentIndex]) {
+          renderTrackInfo(queue[currentIndex]);
+        } else {
+          nowTitle.textContent = 'Готов к прослушиванию';
+          nowArtist.textContent = 'Найдите превью Apple, полную запись в Archive.org или добавьте файл';
+          sourceBadge.textContent = 'NO SOURCE';
+          trackSourceTag.innerHTML = '<span class="tiny-led"></span> ОЖИДАНИЕ';
+          sourceLink.hidden = true;
+          sourceLink.removeAttribute('href');
+          renderCover(null);
+          document.title = 'NEON / Audio Lab';
+        }
+        const rate = audioContext ? `${(audioContext.sampleRate / 1000).toFixed(audioContext.sampleRate % 1000 ? 1 : 0)} kHz` : '';
+        if (previousTrack && previousTrack.kind === 'archive') {
+          engineRate.textContent = 'DIRECT';
+          sampleRateBadge.textContent = 'DIRECT · DSP BYPASSED';
+          vizMode.textContent = 'DIRECT · FFT BYPASS';
+          limiterTag.textContent = 'NO LIMITER · DIRECT';
+          peakIndicator.classList.add('direct');
+          peakIndicatorText.textContent = 'Native direct · no limiter';
+        } else {
+          engineRate.textContent = rate || 'STANDBY';
+          sampleRateBadge.textContent = rate ? `${rate} · FLOAT DSP` : 'DSP · STANDBY';
+          vizMode.textContent = '4096 · logarithmic';
+          limiterTag.textContent = 'SAFETY LIMITER';
+          peakIndicator.classList.remove('direct');
+          peakIndicatorText.textContent = 'Peak guard · on';
+        }
+        syncDSP();
+        updateProgress();
+        updatePlayButton();
+        renderQueue();
+        setApiState('online', activeSearchSource === 'itunes' ? 'Apple · ready' : 'Archive · ready');
+        if (!silent) showToast('Захват звука вкладки отключён.');
+      }
+
+      async function startTabCapture() {
+        if (captureActive) return;
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+          showToast('Захват экрана недоступен. Нужен современный браузер и защищённый контекст HTTPS/localhost.', true);
+          return;
+        }
+        captureButton.disabled = true;
+        captureButtonLabel.textContent = 'Выберите вкладку…';
+        captureBadge.textContent = '…';
+        let stream = null;
+        let pendingSource = null;
+        try {
+          // Call getDisplayMedia first in the click gesture; start/resume the DSP graph in the same gesture.
+          const streamPromise = navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+          const graphReady = ensureAudioGraph().then(context => ({ context }), error => ({ error }));
+          stream = await streamPromise;
+          const videoTracks = stream.getVideoTracks();
+          const selectedName = captureDisplayName(videoTracks[0]);
+          stream.getVideoTracks().forEach(track => track.stop());
+          const audioTracks = stream.getAudioTracks();
+          if (!audioTracks.length) {
+            stream.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
+            stream = null;
+            throw new Error('Браузер не вернул аудиодорожку. В диалоге выберите вкладку и включите «Поделиться аудио вкладки».');
+          }
+          const graphResult = await graphReady;
+          if (graphResult.error) throw graphResult.error;
+          const audioTrack = audioTracks[0];
+          audioTracks.slice(1).forEach(track => track.stop());
+          const audioOnlyStream = new MediaStream([audioTrack]);
+          pendingSource = audioContext.createMediaStreamSource(audioOnlyStream);
+          audio.pause();
+          nativeAudio.pause();
+          pendingSource.connect(graph.inputMixer);
+          captureSource = pendingSource;
+          pendingSource = null;
+          captureStream = audioOnlyStream;
+          captureName = selectedName;
+          captureActive = true;
+          activeAudio = audio;
+          audioTrack.addEventListener('ended', () => {
+            if (captureActive) stopTabCapture(false);
+          }, { once: true });
+
+          nowTitle.textContent = captureName;
+          nowArtist.textContent = 'Захваченный звук вкладки · LIVE';
+          sourceBadge.textContent = 'LIVE CAPTURE';
+          trackSourceTag.innerHTML = '<span class="tiny-led"></span> TAB AUDIO · LIVE';
+          sourceLink.hidden = true;
+          sourceLink.removeAttribute('href');
+          const rate = `${(audioContext.sampleRate / 1000).toFixed(audioContext.sampleRate % 1000 ? 1 : 0)} kHz`;
+          engineRate.textContent = rate;
+          sampleRateBadge.textContent = `${rate} · FLOAT DSP`;
+          vizMode.textContent = '4096 · logarithmic';
+          limiterTag.textContent = 'SAFETY LIMITER';
+          peakIndicator.classList.remove('direct');
+          peakIndicatorText.textContent = 'Peak guard · on';
+          renderCover(null);
+          document.title = `${captureName} — NEON / Audio Lab`;
+          currentTimeEl.textContent = 'LIVE';
+          durationTimeEl.textContent = 'LIVE';
+          seekBar.disabled = true;
+          captureButton.classList.add('active');
+          captureButton.setAttribute('aria-pressed', 'true');
+          captureButtonLabel.textContent = 'Захват активен';
+          captureBadge.textContent = 'ON';
+          stopCaptureButton.hidden = false;
+          syncDSP();
+          updatePlayButton();
+          renderQueue();
+          setApiState('online', 'Live capture · active');
+          showToast(`Захват включён: ${captureName}. Если тишина — проверьте «Поделиться аудио» в диалоге браузера.`);
+        } catch (error) {
+          if (captureActive) stopTabCapture(true);
+          if (pendingSource) { try { pendingSource.disconnect(); } catch (_) {} }
+          if (stream) stream.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
+          captureButton.disabled = false;
+          captureButton.classList.remove('active');
+          captureButton.setAttribute('aria-pressed', 'false');
+          captureButtonLabel.textContent = 'Захват звука вкладки';
+          captureBadge.textContent = 'LIVE';
+          stopCaptureButton.hidden = true;
+          let message = error && error.message ? error.message : 'Не удалось начать захват звука вкладки.';
+          if (error && error.name === 'NotAllowedError') message = 'Захват отменён или запрещён браузером. Разрешите захват экрана и выберите вкладку с включённым аудио.';
+          if (error && error.name === 'InvalidStateError') message = 'Захват нужно запускать кнопкой из активной вкладки браузера.';
+          showToast(message, true);
+        }
+      }
+
       function updatePlayButton() {
-        const playing = !audio.paused && !audio.ended;
+        const playing = captureActive || (!activeAudio.paused && !activeAudio.ended);
+        playButton.disabled = captureActive;
+        previousButton.disabled = captureActive;
+        nextButton.disabled = captureActive;
+        seekBar.disabled = captureActive || seekBar.disabled;
         playButton.innerHTML = playing ? ICONS.pause : ICONS.play;
         playButton.classList.toggle('is-playing', playing);
-        playButton.setAttribute('aria-label', playing ? 'Пауза' : 'Воспроизвести');
-        playButton.title = playing ? 'Пауза' : 'Воспроизвести';
+        playButton.setAttribute('aria-label', captureActive ? 'Захват звука активен' : (playing ? 'Пауза' : 'Воспроизвести'));
+        playButton.title = captureActive ? 'Для остановки нажмите «Отключить захват звука»' : (playing ? 'Пауза' : 'Воспроизвести');
         renderQueue();
       }
 
       async function playNext() {
+        if (captureActive) return;
         if (!queue.length) return showToast('Очередь пуста. Добавьте треки для перехода.');
-        if (queue.length === 1 && currentIndex === 0 && audio.src && !audio.ended) {
-          audio.currentTime = 0;
-          if (audio.paused) await togglePlayback();
+        if (queue.length === 1 && currentIndex === 0 && activeAudio.src && !activeAudio.ended) {
+          activeAudio.currentTime = 0;
+          if (activeAudio.paused) await togglePlayback();
           return;
         }
         const nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % queue.length;
@@ -1057,14 +1336,15 @@
       }
 
       async function playPrevious() {
+        if (captureActive) return;
         if (!queue.length) return showToast('Очередь пуста.');
-        if (queue.length === 1 && currentIndex === 0 && audio.src && !audio.ended) {
-          audio.currentTime = 0;
-          if (audio.paused) await togglePlayback();
+        if (queue.length === 1 && currentIndex === 0 && activeAudio.src && !activeAudio.ended) {
+          activeAudio.currentTime = 0;
+          if (activeAudio.paused) await togglePlayback();
           return;
         }
-        if (audio.currentTime > 3) {
-          audio.currentTime = 0;
+        if (activeAudio.currentTime > 3) {
+          activeAudio.currentTime = 0;
           return;
         }
         const previousIndex = currentIndex <= 0 ? queue.length - 1 : currentIndex - 1;
@@ -1072,17 +1352,24 @@
       }
 
       function updateProgress() {
-        const duration = audio.duration;
+        if (captureActive) {
+          seekBar.disabled = true;
+          currentTimeEl.textContent = 'LIVE';
+          durationTimeEl.textContent = 'LIVE';
+          updateRangeFill(seekBar, 100);
+          return;
+        }
+        const duration = activeAudio.duration;
         const validDuration = Number.isFinite(duration) && duration > 0;
         seekBar.disabled = !validDuration;
         if (validDuration) {
-          const progress = Math.max(0, Math.min(100, (audio.currentTime / duration) * 100));
+          const progress = Math.max(0, Math.min(100, (activeAudio.currentTime / duration) * 100));
           seekBar.value = String(Math.round(progress * 10));
-          currentTimeEl.textContent = formatTime(audio.currentTime);
+          currentTimeEl.textContent = formatTime(activeAudio.currentTime);
           durationTimeEl.textContent = formatTime(duration);
           updateRangeFill(seekBar, progress);
         } else {
-          currentTimeEl.textContent = formatTime(audio.currentTime || 0);
+          currentTimeEl.textContent = formatTime(activeAudio.currentTime || 0);
           if (currentIndex >= 0 && queue[currentIndex] && queue[currentIndex].duration) {
             durationTimeEl.textContent = formatTime(queue[currentIndex].duration);
           }
@@ -1098,36 +1385,194 @@
         muteButton.innerHTML = volume <= 0 ? ICONS.muted : ICONS.volume;
         muteButton.setAttribute('aria-label', volume <= 0 ? 'Включить звук' : 'Выключить звук');
         if (graph) setSmooth(graph.masterGain.gain, volume);
+        nativeAudio.volume = volume;
       }
 
-      async function searchAudius(query) {
-        const url = new URL(`${API_BASE}/v1/tracks/search`);
-        url.searchParams.set('query', query);
-        url.searchParams.set('limit', '20');
-        url.searchParams.set('app_name', APP_NAME);
+      function normalizeHttps(url) {
+        return url ? String(url).replace(/^http:/i, 'https:') : '';
+      }
+
+      function requestJSONP(url, timeoutMs = 15000) {
+        return new Promise((resolve, reject) => {
+          const callbackName = `__neonJSONP_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+          url.searchParams.set('callback', callbackName);
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = url.toString();
+          let settled = false;
+          const timer = window.setTimeout(() => finish(new Error('Apple Search API не ответил за 15 секунд.')), timeoutMs);
+          function finish(error, data) {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timer);
+            script.remove();
+            try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+            if (error) reject(error); else resolve(data);
+          }
+          window[callbackName] = data => finish(null, data);
+          script.onerror = () => finish(new Error('Не удалось загрузить ответ Apple Search API.'));
+          document.head.append(script);
+        });
+      }
+
+      async function fetchJSON(url, timeoutMs = 15000) {
         const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 15000);
+        const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
         try {
-          const response = await fetch(url.toString(), { method: 'GET', headers: { Accept: 'application/json' }, signal: controller.signal });
-          if (!response.ok) throw new Error(`Audius вернул HTTP ${response.status}.`);
-          const payload = await response.json();
-          const records = Array.isArray(payload.data) ? payload.data : [];
-          return records.filter(item => item && item.id != null && item.is_streamable !== false).map(item => ({
-            id: String(item.id),
-            title: item.title || 'Без названия',
-            artist: (item.user && (item.user.name || item.user.handle)) || 'Audius creator',
-            artwork: item.artwork || '',
-            duration: Number(item.duration) || 0,
-            kind: 'audius'
-          }));
+          const response = await fetch(url, { method: 'GET', headers: { Accept: 'application/json' }, signal: controller.signal });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return await response.json();
         } finally {
           window.clearTimeout(timeout);
         }
       }
 
+      async function searchItunes(query) {
+        const url = new URL(ITUNES_API);
+        url.searchParams.set('term', query);
+        url.searchParams.set('media', 'music');
+        url.searchParams.set('entity', 'song');
+        url.searchParams.set('country', 'RU');
+        url.searchParams.set('limit', '25');
+        url.searchParams.set('explicit', 'Yes');
+        const payload = await requestJSONP(url);
+        const records = Array.isArray(payload && payload.results) ? payload.results : [];
+        return records.filter(item => item && item.previewUrl && (item.kind === 'song' || item.wrapperType === 'track')).map(item => {
+          let artwork = normalizeHttps(item.artworkUrl100 || item.artworkUrl60 || '');
+          artwork = artwork.replace(/\/\d+x\d+bb\./, '/600x600bb.');
+          return {
+            id: String(item.trackId || `${item.artistId || 'apple'}-${item.trackName || Math.random()}`),
+            title: item.trackName || item.trackCensoredName || 'Без названия',
+            artist: item.artistName || 'Apple Music',
+            artwork,
+            audioUrl: normalizeHttps(item.previewUrl),
+            storeUrl: normalizeHttps(item.trackViewUrl || item.collectionViewUrl || ''),
+            duration: 30,
+            fullDuration: Number(item.trackTimeMillis) ? Number(item.trackTimeMillis) / 1000 : 0,
+            kind: 'itunes'
+          };
+        });
+      }
+
+      const AUDIO_EXTENSIONS = {
+        mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'audio/mp4', aac: 'audio/aac',
+        flac: 'audio/flac', wav: 'audio/wav', wave: 'audio/wav', ogg: 'audio/ogg',
+        oga: 'audio/ogg', opus: 'audio/ogg', aiff: 'audio/aiff', aif: 'audio/aiff',
+        au: 'audio/basic', webm: 'audio/webm', wma: 'audio/x-ms-wma'
+      };
+      const AUDIO_PRIORITY = { flac: 0, wav: 1, wave: 1, aiff: 2, aif: 2, m4a: 3, mp4: 3, aac: 3, mp3: 4, ogg: 5, oga: 5, opus: 6, au: 7, webm: 8, wma: 9 };
+
+      function firstText(value) {
+        if (Array.isArray(value)) return String(value.find(Boolean) || '');
+        return value == null ? '' : String(value);
+      }
+
+      function archiveFileExtension(file) {
+        const name = String(file.name || '');
+        const match = name.match(/\.([a-z0-9]{2,5})$/i);
+        if (match && AUDIO_EXTENSIONS[match[1].toLowerCase()]) return match[1].toLowerCase();
+        const format = String(file.format || '').toLowerCase();
+        if (format.includes('flac')) return 'flac';
+        if (format.includes('mp3')) return 'mp3';
+        if (format.includes('ogg')) return 'ogg';
+        if (format.includes('wave') || format.includes('wav')) return 'wav';
+        if (format.includes('mpeg-4') || format.includes('m4a') || format.includes('aac')) return 'm4a';
+        if (format.includes('aiff')) return 'aiff';
+        return '';
+      }
+
+      function archiveFileRank(file) {
+        const ext = archiveFileExtension(file);
+        const mime = AUDIO_EXTENSIONS[ext] || '';
+        const support = mime ? audio.canPlayType(mime) : '';
+        const supportRank = support === 'probably' ? 0 : (support === 'maybe' ? 1 : 2);
+        return supportRank * 20 + (AUDIO_PRIORITY[ext] ?? 15);
+      }
+
+      function archiveDownloadUrl(identifier, fileName) {
+        const encodedPath = String(fileName).split('/').map(part => encodeURIComponent(part)).join('/');
+        return `${ARCHIVE_API}/download/${encodeURIComponent(identifier)}/${encodedPath}`;
+      }
+
+      async function mapWithConcurrency(items, limit, mapper) {
+        const results = new Array(items.length);
+        let cursor = 0;
+        const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+          while (cursor < items.length) {
+            const index = cursor++;
+            try { results[index] = await mapper(items[index]); }
+            catch (error) { results[index] = null; console.warn('Archive metadata item skipped:', error); }
+          }
+        });
+        await Promise.all(workers);
+        return results.filter(Boolean);
+      }
+
+      async function archiveTrackFromDoc(doc) {
+        if (!doc || !doc.identifier) return null;
+        const payload = await fetchJSON(`${ARCHIVE_API}/metadata/${encodeURIComponent(doc.identifier)}`);
+        const files = Array.isArray(payload.files) ? payload.files : [];
+        const candidates = files.filter(file => {
+          const name = String(file.name || '');
+          const ext = archiveFileExtension(file);
+          return Boolean(ext) && !/\.(torrent|xml|sqlite|json|jpg|jpeg|png|gif|txt|pdf)$/i.test(name) && file.private !== true && file.private !== 'true';
+        }).sort((a, b) => archiveFileRank(a) - archiveFileRank(b));
+        const file = candidates[0];
+        if (!file) return null;
+        const metadata = payload.metadata || {};
+        const identifier = String(doc.identifier);
+        const creator = firstText(doc.creator) || firstText(metadata.creator) || 'Internet Archive';
+        const title = firstText(doc.title) || firstText(metadata.title) || identifier;
+        return {
+          id: identifier,
+          title,
+          artist: creator,
+          artwork: `${ARCHIVE_API}/services/img/${encodeURIComponent(identifier)}`,
+          audioUrl: archiveDownloadUrl(identifier, file.name),
+          pageUrl: `${ARCHIVE_API}/details/${encodeURIComponent(identifier)}`,
+          duration: Number.parseFloat(file.length) || 0,
+          kind: 'archive',
+          archiveFile: file.name,
+          archiveFormat: file.format || archiveFileExtension(file).toUpperCase()
+        };
+      }
+
+      async function searchArchive(query) {
+        const phrase = query.replace(/[\\"]/g, '\\$&').replace(/[\r\n]/g, ' ').trim();
+        const url = new URL(`${ARCHIVE_API}/advancedsearch.php`);
+        url.searchParams.set('q', `mediatype:audio AND (title:"${phrase}" OR creator:"${phrase}" OR subject:"${phrase}")`);
+        ['identifier', 'title', 'creator', 'date', 'downloads'].forEach(field => url.searchParams.append('fl[]', field));
+        url.searchParams.set('rows', '12');
+        url.searchParams.set('page', '1');
+        url.searchParams.set('output', 'json');
+        url.searchParams.append('sort[]', 'downloads desc');
+        const payload = await fetchJSON(url.toString());
+        const docs = payload && payload.response && Array.isArray(payload.response.docs) ? payload.response.docs : [];
+        return mapWithConcurrency(docs, 5, archiveTrackFromDoc);
+      }
+
+      document.querySelectorAll('.source-tab').forEach(button => button.addEventListener('click', () => {
+        activeSearchSource = button.dataset.source;
+        document.querySelectorAll('.source-tab').forEach(tab => {
+          const selected = tab === button;
+          tab.classList.toggle('active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+        });
+        if (activeSearchSource === 'itunes') {
+          searchInput.placeholder = 'Поиск в каталоге Apple…';
+          sourceCaption.textContent = 'Apple-каталог · короткие превью, если они доступны для трека.';
+          setApiState('online', 'Apple · ready');
+        } else {
+          searchInput.placeholder = 'Поиск полных записей в Archive.org…';
+          sourceCaption.textContent = 'Internet Archive · полные аудиофайлы из открытых коллекций; права и наличие зависят от записи.';
+          setApiState('online', 'Archive · ready');
+        }
+      }));
+
       searchForm.addEventListener('submit', async event => {
         event.preventDefault();
         const query = searchInput.value.trim();
+        const source = activeSearchSource;
         if (!query) {
           searchInput.focus();
           showToast('Введите название трека или исполнителя.');
@@ -1135,23 +1580,28 @@
         }
         searchButton.disabled = true;
         searchButton.classList.add('loading');
-        setApiState('busy', 'Searching Audius');
+        setApiState('busy', source === 'itunes' ? 'Searching Apple' : 'Searching Archive');
         try {
-          const results = await searchAudius(query);
+          const results = source === 'itunes' ? await searchItunes(query) : await searchArchive(query);
           if (!results.length) {
-            setApiState('online', 'Audius · online');
-            showToast('По этому запросу не нашлось доступных для стриминга треков.');
+            setApiState('online', source === 'itunes' ? 'Apple · online' : 'Archive · online');
+            showToast(source === 'itunes'
+              ? 'Apple не вернул превью для этого запроса. Доступность previewUrl зависит от трека и региона.'
+              : 'В Archive.org не нашлось аудиозаписей с подходящими файлами. Попробуйте более короткий запрос.');
             return;
           }
           queue.push(...results);
           renderQueue();
-          setApiState('online', 'Audius · online');
-          showToast(`Добавлено в очередь: ${results.length} треков. Нажмите на трек для воспроизведения.`);
+          setApiState('online', source === 'itunes' ? 'Apple · online' : 'Archive · online');
+          showToast(`Добавлено в очередь: ${results.length} ${source === 'itunes' ? 'превью Apple' : 'записей Archive.org'}. Нажмите на трек для воспроизведения.`);
         } catch (error) {
-          const text = error && error.name === 'AbortError' ? 'Audius не ответил за 15 секунд. Попробуйте ещё раз.' : 'Не удалось подключиться к Audius. Проверьте интернет и повторите поиск.';
-          setApiState('error', 'Audius · offline');
+          const sourceName = source === 'itunes' ? 'Apple Search API' : 'Internet Archive';
+          const text = error && error.name === 'AbortError'
+            ? `${sourceName} не ответил вовремя. Попробуйте ещё раз.`
+            : `Не удалось подключиться к ${sourceName}. Проверьте интернет и повторите поиск.`;
+          setApiState('error', source === 'itunes' ? 'Apple · offline' : 'Archive · offline');
           showToast(text, true);
-          console.warn('Audius search error:', error);
+          console.warn(`${sourceName} search error:`, error);
         } finally {
           searchButton.disabled = false;
           searchButton.classList.remove('loading');
@@ -1184,6 +1634,8 @@
       }
 
       document.getElementById('chooseFiles').addEventListener('click', () => fileInput.click());
+      captureButton.addEventListener('click', startTabCapture);
+      stopCaptureButton.addEventListener('click', () => stopTabCapture(false));
       document.getElementById('dropZone').addEventListener('click', () => fileInput.click());
       document.getElementById('dropZone').addEventListener('keydown', event => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -1208,21 +1660,46 @@
 
       document.getElementById('clearQueue').addEventListener('click', () => {
         audio.pause();
+        nativeAudio.pause();
         queue.forEach(track => { if (track.kind === 'local' && track.objectUrl) URL.revokeObjectURL(track.objectUrl); });
         queue = [];
         currentIndex = -1;
+        activeAudio = audio;
         audio.removeAttribute('src');
         audio.load();
-        nowTitle.textContent = 'Готов к прослушиванию';
-        nowArtist.textContent = 'Найдите трек в Audius или добавьте аудиофайл';
-        sourceBadge.textContent = 'NO SOURCE';
-        trackSourceTag.innerHTML = '<span class="tiny-led"></span> ОЖИДАНИЕ';
-        renderCover(null);
-        document.title = 'NEON / Audio Lab';
-        seekBar.value = '0';
+        nativeAudio.removeAttribute('src');
+        nativeAudio.load();
+        if (captureActive) {
+          nowTitle.textContent = captureName;
+          nowArtist.textContent = 'Захваченный звук вкладки · LIVE';
+          sourceBadge.textContent = 'LIVE CAPTURE';
+          trackSourceTag.innerHTML = '<span class="tiny-led"></span> TAB AUDIO · LIVE';
+          sourceLink.hidden = true;
+          sourceLink.removeAttribute('href');
+          currentTimeEl.textContent = 'LIVE';
+          durationTimeEl.textContent = 'LIVE';
+        } else {
+          nowTitle.textContent = 'Готов к прослушиванию';
+          nowArtist.textContent = 'Найдите превью Apple, полную запись в Archive.org или добавьте файл';
+          sourceBadge.textContent = 'NO SOURCE';
+          trackSourceTag.innerHTML = '<span class="tiny-led"></span> ОЖИДАНИЕ';
+          sourceLink.hidden = true;
+          sourceLink.removeAttribute('href');
+          sampleRateBadge.textContent = audioContext ? `${(audioContext.sampleRate / 1000).toFixed(audioContext.sampleRate % 1000 ? 1 : 0)} kHz · FLOAT DSP` : 'DSP · STANDBY';
+          engineRate.textContent = audioContext ? `${(audioContext.sampleRate / 1000).toFixed(audioContext.sampleRate % 1000 ? 1 : 0)} kHz` : 'STANDBY';
+          vizMode.textContent = '4096 · logarithmic';
+          limiterTag.textContent = 'SAFETY LIMITER';
+          peakIndicator.classList.remove('direct');
+          peakIndicatorText.textContent = 'Peak guard · on';
+          renderCover(null);
+          document.title = 'NEON / Audio Lab';
+          seekBar.value = '0';
+          currentTimeEl.textContent = '0:00';
+          durationTimeEl.textContent = '0:00';
+        }
         seekBar.disabled = true;
-        currentTimeEl.textContent = '0:00';
-        durationTimeEl.textContent = '0:00';
+        syncDSP();
+        updateProgress();
         updatePlayButton();
       });
 
@@ -1230,40 +1707,52 @@
       document.getElementById('nextButton').addEventListener('click', playNext);
       document.getElementById('previousButton').addEventListener('click', playPrevious);
       seekBar.addEventListener('input', () => {
-        const duration = audio.duration;
+        const duration = activeAudio.duration;
         if (Number.isFinite(duration) && duration > 0) {
           const time = (Number(seekBar.value) / 1000) * duration;
           currentTimeEl.textContent = formatTime(time);
-          audio.currentTime = time;
+          activeAudio.currentTime = time;
           updateRangeFill(seekBar, Number(seekBar.value) / 10);
         }
       });
-      audio.addEventListener('timeupdate', updateProgress);
-      audio.addEventListener('durationchange', () => {
+
+      function listenToActiveMedia(eventName, handler) {
+        [audio, nativeAudio].forEach(media => media.addEventListener(eventName, event => {
+          if (media !== activeAudio) return;
+          handler(event);
+        }));
+      }
+
+      listenToActiveMedia('timeupdate', updateProgress);
+      listenToActiveMedia('durationchange', () => {
         updateProgress();
-        if (currentIndex >= 0 && Number.isFinite(audio.duration) && audio.duration > 0) {
-          queue[currentIndex].duration = audio.duration;
+        if (currentIndex >= 0 && Number.isFinite(activeAudio.duration) && activeAudio.duration > 0) {
+          queue[currentIndex].duration = activeAudio.duration;
           renderQueue();
         }
       });
-      audio.addEventListener('loadedmetadata', () => {
+      listenToActiveMedia('loadedmetadata', () => {
         updateProgress();
-        if (currentIndex >= 0 && Number.isFinite(audio.duration) && audio.duration > 0) {
-          queue[currentIndex].duration = audio.duration;
+        if (currentIndex >= 0 && Number.isFinite(activeAudio.duration) && activeAudio.duration > 0) {
+          queue[currentIndex].duration = activeAudio.duration;
           renderQueue();
         }
       });
-      audio.addEventListener('play', updatePlayButton);
-      audio.addEventListener('pause', updatePlayButton);
-      audio.addEventListener('ended', () => {
+      listenToActiveMedia('play', updatePlayButton);
+      listenToActiveMedia('pause', updatePlayButton);
+      listenToActiveMedia('ended', () => {
         if (queue.length > 1) playNext();
         else updatePlayButton();
       });
-      audio.addEventListener('playing', () => setApiState('online', currentIndex >= 0 && queue[currentIndex].kind === 'local' ? 'Local playback' : 'Audius · streaming'));
-      audio.addEventListener('waiting', () => {
-        if (currentIndex >= 0 && queue[currentIndex].kind === 'audius') setApiState('busy', 'Buffering stream');
+      listenToActiveMedia('playing', () => {
+        const track = queue[currentIndex];
+        if (!track) return;
+        setApiState('online', track.kind === 'local' ? 'Local playback' : (track.kind === 'archive' ? 'Archive · full audio' : 'Apple · preview'));
       });
-      audio.addEventListener('error', () => {
+      listenToActiveMedia('waiting', () => {
+        if (currentIndex >= 0) setApiState('busy', 'Buffering audio');
+      });
+      listenToActiveMedia('error', () => {
         if (currentIndex >= 0) {
           setApiState('error', 'Playback error');
           showToast('Не удалось декодировать или загрузить аудио. Попробуйте другой трек или формат.', true);
@@ -1326,8 +1815,9 @@
         const gap = 3;
         const barWidth = Math.max(2, (width - gap * (bars - 1) - 22) / bars);
         const startX = (width - (barWidth * bars + gap * (bars - 1))) / 2;
-        if (graph && frequencyData) graph.analyser.getByteFrequencyData(frequencyData);
-        if (graph && waveformData) graph.analyser.getByteTimeDomainData(waveformData);
+        const analyserActive = Boolean(graph && activeAudio === audio);
+        if (analyserActive && frequencyData) graph.analyser.getByteFrequencyData(frequencyData);
+        if (analyserActive && waveformData) graph.analyser.getByteTimeDomainData(waveformData);
 
         const sampleRate = audioContext ? audioContext.sampleRate : 48000;
         const fftSize = graph ? graph.analyser.fftSize : 4096;
@@ -1350,7 +1840,7 @@
           const toBin = Math.max(fromBin + 1, Math.min(frequencyData ? frequencyData.length : 1, Math.ceil(toHz / binHz)));
           let level = 0;
           let count = 0;
-          if (frequencyData) {
+          if (analyserActive && frequencyData) {
             for (let bin = fromBin; bin < toBin; bin += 1) { level += frequencyData[bin] || 0; count += 1; }
             if (count) level = level / count / 255;
           }
@@ -1366,7 +1856,7 @@
         ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
 
-        if (waveformData && !audio.paused) {
+        if (analyserActive && waveformData && (captureActive || !activeAudio.paused)) {
           ctx.beginPath();
           const step = Math.max(1, Math.floor(waveformData.length / Math.max(1, width)));
           for (let x = 0; x < width; x += 1) {
@@ -1392,6 +1882,6 @@
       window.requestAnimationFrame(drawVisualizer);
     })();
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67a52fb780de3db',t:'MTc5Njg4NTUxOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67a52fb780de3db',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
