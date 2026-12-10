@@ -287,14 +287,19 @@
     .eq-unit { margin-top: 2px; color: #53616d; font-size: 6px; letter-spacing: .1em; text-transform: uppercase; }
 
     .dsp-panel { padding: 14px 18px 15px; }
-    .dsp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .dsp-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .dsp-title-wrap { display: flex; align-items: center; gap: 10px; }
     .dsp-icon { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid rgba(135,149,255,.22); border-radius: 9px; color: #a3adff; background: rgba(135,149,255,.07); }
     .dsp-icon svg { width: 16px; height: 16px; }
-    .power-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 9px; border: 1px solid rgba(87,242,192,.26); border-radius: 8px; color: var(--mint); background: rgba(87,242,192,.06); font-size: 8px; font-weight: 850; letter-spacing: .1em; cursor: pointer; transition: all .18s; }
-    .power-toggle.off { border-color: var(--line-strong); color: #82909b; background: rgba(255,255,255,.025); }
-    .power-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
-    .dsp-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 11px; margin-top: 13px; }
+    .power-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 50px; max-width: 100%; padding: 6px 13px; border: 1px solid rgba(87,242,192,.38); border-radius: 12px; color: var(--mint); background: linear-gradient(145deg, rgba(87,242,192,.14), rgba(87,242,192,.035)); box-shadow: inset 0 0 15px rgba(87,242,192,.04), 0 4px 18px rgba(21,187,140,.08); font-size: 9px; font-weight: 900; letter-spacing: .1em; cursor: pointer; transition: all .18s; white-space: nowrap; }
+    .power-toggle.off { border-color: var(--line-strong); color: #82909b; background: rgba(255,255,255,.025); box-shadow: none; }
+    .power-toggle:disabled { opacity: .52; cursor: not-allowed; }
+    .ab-switch-label { color: inherit; font-size: 9px; font-weight: 950; letter-spacing: .075em; line-height: 1.15; }
+    .ab-switch-label small { color: #99a9b1; font-size: 8px; font-weight: 750; letter-spacing: .025em; }
+    .ab-switch-state { min-width: 60px; padding: 6px 8px; border: 1px solid rgba(87,242,192,.2); border-radius: 7px; color: #b8ffe8; background: rgba(87,242,192,.1); font-size: 7px; font-weight: 950; letter-spacing: .08em; text-align: center; }
+    .power-toggle.off .ab-switch-state { border-color: rgba(172,185,195,.2); color: #d4d9de; background: rgba(255,255,255,.055); }
+    .power-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .dsp-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 9px; margin-top: 13px; }
     .effect-control { min-width: 0; padding: 10px 11px 9px; border: 1px solid rgba(159,180,202,.1); border-radius: 10px; background: rgba(4,8,13,.24); }
     .effect-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .effect-name { overflow: hidden; color: #a9b5bc; font-size: 8px; font-weight: 800; letter-spacing: .1em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
@@ -306,6 +311,7 @@
     .dsp-footnote { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; color: #65737d; font-size: 7px; letter-spacing: .04em; }
     .dsp-footnote strong { color: #87959f; font-weight: 700; }
     .dsp-footnote .chain { color: #76bdab; text-transform: uppercase; letter-spacing: .12em; white-space: nowrap; }
+    .headroom-readout { display: inline-block; margin-left: 5px; color: var(--mint); font-size: 8px; font-weight: 850; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .app-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 2px 0; color: #5e6b77; font-size: 8px; line-height: 1.5; }
     .app-footer span:last-child { text-align: right; }
     .toast { position: fixed; z-index: 20; right: 22px; bottom: 20px; max-width: min(390px, calc(100vw - 32px)); padding: 11px 14px; border: 1px solid rgba(87,242,192,.2); border-radius: 10px; color: #dcebea; background: rgba(12,19,25,.96); box-shadow: 0 12px 35px rgba(0,0,0,.4); font-size: 10px; line-height: 1.45; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
@@ -345,6 +351,8 @@
       .layout { gap: 11px; }
       .player-panel { padding: 14px 12px 13px; }
       .eq-panel, .dsp-panel { padding: 13px 12px; }
+      .dsp-head { align-items: flex-start; }
+      .power-toggle { width: 100%; justify-content: space-between; }
       .mini-chip { min-height: 20px; padding: 0 6px; font-size: 6px; }
       .track-hero { gap: 12px; min-height: 86px; margin: 12px 0; }
       .cover-frame { width: 76px; height: 76px; border-radius: 11px; }
@@ -362,7 +370,7 @@
       .volume-number { width: 19px; font-size: 7px; }
       .play-button { width: 39px; height: 39px; }
       .icon-button { width: 28px; height: 29px; }
-      .dsp-grid { gap: 6px; }
+      .dsp-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
       .effect-control { padding: 9px 7px 8px; }
       .effect-name { font-size: 7px; letter-spacing: .06em; }
       .effect-value { font-size: 8px; }
@@ -385,7 +393,7 @@
         </div>
         <div>
           <div class="brand-title">NEON<span>//</span>AUDIO LAB</div>
-          <div class="brand-caption">Apple previews · Internet Archive · Live capture · v1.2</div>
+          <div class="brand-caption">Apple previews · Internet Archive · Hi-Fi DSP · v1.3</div>
         </div>
       </div>
       <div class="top-right">
@@ -545,10 +553,14 @@
               <div class="dsp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h7m4 0h5M4 17h3m4 0h9M11 4v6M7 14v6m7-6v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="13" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/></svg></div>
               <div>
                 <h2 class="panel-title">DSP / Sound shaping</h2>
-                <div class="panel-subtitle">Многополосная динамика · стереоматрица · защита пиков</div>
+                <div class="panel-subtitle">Air shelf · уровень-согласованный A/B · мягкий peak limiter</div>
               </div>
             </div>
-            <button class="power-toggle" id="dspToggle" type="button" aria-pressed="true"><span class="power-dot"></span><span id="dspToggleText">DSP ON</span></button>
+            <button class="power-toggle" id="dspToggle" type="button" aria-pressed="true" aria-label="DSP ON / BYPASS (Чистый звук)">
+              <span class="power-dot" aria-hidden="true"></span>
+              <span class="ab-switch-label">DSP ON / BYPASS <small>(Чистый звук)</small></span>
+              <span class="ab-switch-state" id="dspToggleText">DSP ON</span>
+            </button>
           </div>
           <div class="dsp-grid">
             <div class="effect-control">
@@ -562,12 +574,17 @@
               <div class="effect-foot"><span>Mono</span><span>Mid / side matrix</span><span>Wide</span></div>
             </div>
             <div class="effect-control">
-              <div class="effect-top"><span class="effect-name">Multiband comp</span><span class="effect-value" id="compressionValue">42%</span></div>
-              <input class="effect-range" id="compressionSlider" type="range" min="0" max="100" step="1" value="42" aria-label="Интенсивность многополосной компрессии">
-              <div class="effect-foot"><span>Soft</span><span>3 bands · adaptive</span><span>Dense</span></div>
+              <div class="effect-top"><span class="effect-name">Multiband comp</span><span class="effect-value" id="compressionValue">18%</span></div>
+              <input class="effect-range" id="compressionSlider" type="range" min="0" max="100" step="1" value="18" aria-label="Интенсивность многополосной компрессии">
+              <div class="effect-foot"><span>Soft</span><span>3 bands · transparent</span><span>Dense</span></div>
+            </div>
+            <div class="effect-control">
+              <div class="effect-top"><span class="effect-name">Air / clarity</span><span class="effect-value" id="airValue">+0.8 dB</span></div>
+              <input class="effect-range" id="airSlider" type="range" min="0" max="4" step="0.1" value="0.8" aria-label="Воздушность и детализация верхних частот">
+              <div class="effect-foot"><span>0 dB</span><span>Soft shelf · 12.5 kHz</span><span>+4 dB</span></div>
             </div>
           </div>
-          <div class="dsp-footnote"><span><strong>Сигнальная цепь:</strong> 10-band EQ → 3-band compressor → width → safety limiter</span><span class="chain" id="dspState">PROCESSING ACTIVE</span></div>
+          <div class="dsp-footnote"><span><strong>Цепь:</strong> −4 dB auto headroom → 10-band EQ + Air @ 12.5 kHz → 3-band comp → width → soft limiter <span class="headroom-readout" id="headroomValue">−4.0 dB</span></span><span class="chain" id="dspState">DSP ON · LEVEL-MATCHED A/B</span></div>
         </section>
       </main>
     </div>
@@ -640,6 +657,9 @@
       const bassSlider = document.getElementById('bassSlider');
       const widthSlider = document.getElementById('widthSlider');
       const compressionSlider = document.getElementById('compressionSlider');
+      const airSlider = document.getElementById('airSlider');
+      const airValue = document.getElementById('airValue');
+      const headroomValue = document.getElementById('headroomValue');
       const dspToggle = document.getElementById('dspToggle');
       const dspToggleText = document.getElementById('dspToggleText');
       const dspState = document.getElementById('dspState');
@@ -661,6 +681,7 @@
       let toastTimeout = 0;
       let frequencyData = null;
       let waveformData = null;
+      let lastLevelMatchUpdate = 0;
       let canvasWidth = 0;
       let canvasHeight = 0;
       const eqValues = EQ_FREQUENCIES.map(() => 0);
@@ -771,11 +792,32 @@
         node.channelInterpretation = 'discrete';
       }
 
+      function configureStereoNode(node) {
+        if (!node) return node;
+        try { node.channelCount = 2; } catch (_) {}
+        try { node.channelCountMode = 'explicit'; } catch (_) {}
+        try { node.channelInterpretation = 'speakers'; } catch (_) {}
+        return node;
+      }
+
+      function createPreferredAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        try {
+          return new AudioContextClass({ sampleRate: 48000, latencyHint: 'interactive' });
+        } catch (_) {
+          return new AudioContextClass({ latencyHint: 'interactive' });
+        }
+      }
+
+      function dbToGain(db) {
+        return Math.pow(10, db / 20);
+      }
+
       function makeFilterChain(context, input, type, frequency, count = 2) {
         let previous = input;
         let first = null;
         for (let i = 0; i < count; i += 1) {
-          const filter = context.createBiquadFilter();
+          const filter = configureStereoNode(context.createBiquadFilter());
           filter.type = type;
           filter.frequency.value = frequency;
           filter.Q.value = 0.70710678;
@@ -786,25 +828,30 @@
         return { first, last: previous };
       }
 
-      function setSmooth(param, value, context = audioContext) {
+      function setSmooth(param, value, context = audioContext, timeConstant = 0.025) {
         if (!context || !param) return;
         const now = context.currentTime;
         try {
           param.cancelScheduledValues(now);
-          param.setTargetAtTime(value, now, 0.025);
+          param.setTargetAtTime(value, now, Math.max(0.001, timeConstant));
         } catch (_) {
           param.value = value;
         }
       }
 
       function createAudioGraph() {
-        const context = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'playback' });
-        const source = context.createMediaElementSource(audio);
-        const inputMixer = context.createGain();
+        const context = createPreferredAudioContext();
+        const source = configureStereoNode(context.createMediaElementSource(audio));
+        const inputMixer = configureStereoNode(context.createGain());
         source.connect(inputMixer);
-        let previous = inputMixer;
+
+        // Fixed -4 dB baseline headroom plus a calculated EQ-boost trim sits before the ten-band EQ.
+        const preGain = configureStereoNode(context.createGain());
+        preGain.gain.value = dbToGain(-4);
+        inputMixer.connect(preGain);
+        let previous = preGain;
         const eqFilters = EQ_FREQUENCIES.map((frequency, index) => {
-          const filter = context.createBiquadFilter();
+          const filter = configureStereoNode(context.createBiquadFilter());
           filter.type = index === 0 ? 'lowshelf' : (index === EQ_FREQUENCIES.length - 1 ? 'highshelf' : 'peaking');
           filter.frequency.value = Math.min(frequency, context.sampleRate * 0.47);
           filter.Q.value = index === 0 || index === EQ_FREQUENCIES.length - 1 ? 0.707 : 1.05;
@@ -814,7 +861,15 @@
           return filter;
         });
 
-        const bassShelf = context.createBiquadFilter();
+        const airShelf = configureStereoNode(context.createBiquadFilter());
+        airShelf.type = 'highshelf';
+        airShelf.frequency.value = Math.min(12500, context.sampleRate * 0.46);
+        airShelf.Q.value = 0.707;
+        airShelf.gain.value = Number(airSlider.value);
+        previous.connect(airShelf);
+        previous = airShelf;
+
+        const bassShelf = configureStereoNode(context.createBiquadFilter());
         bassShelf.type = 'lowshelf';
         bassShelf.frequency.value = 90;
         bassShelf.Q.value = 0.707;
@@ -826,34 +881,36 @@
         const midLowPass3k = makeFilterChain(context, highPass180.last, 'lowpass', 3000, 2);
         const highPass3k = makeFilterChain(context, highPass180.last, 'highpass', 3000, 2);
 
-        const compressors = [context.createDynamicsCompressor(), context.createDynamicsCompressor(), context.createDynamicsCompressor()];
+        const compressors = [0, 1, 2].map(() => configureStereoNode(context.createDynamicsCompressor()));
+        const attackTimes = [0.022, 0.016, 0.01];
+        const releaseTimes = [0.26, 0.22, 0.18];
         compressors.forEach((compressor, index) => {
-          compressor.knee.value = 10;
-          compressor.attack.value = index === 0 ? 0.014 : 0.009;
-          compressor.release.value = index === 0 ? 0.18 : 0.14;
+          compressor.knee.value = 18;
+          compressor.attack.value = attackTimes[index];
+          compressor.release.value = releaseTimes[index];
         });
         lowPass180.last.connect(compressors[0]);
         midLowPass3k.last.connect(compressors[1]);
         highPass3k.last.connect(compressors[2]);
 
-        const bandGains = compressors.map((_, index) => {
-          const gain = context.createGain();
-          gain.gain.value = index === 0 ? 1.02 : 1;
+        const bandGains = compressors.map(() => {
+          const gain = configureStereoNode(context.createGain());
+          gain.gain.value = 1;
           return gain;
         });
-        const bandSum = context.createGain();
+        const bandSum = configureStereoNode(context.createGain());
         compressors.forEach((compressor, index) => {
           compressor.connect(bandGains[index]);
           bandGains[index].connect(bandSum);
         });
 
-        // Force a speaker-interpreted stereo pair before the mid/side matrix (including mono source files).
-        const stereoFormat = context.createGain();
-        stereoFormat.channelCount = 2;
-        stereoFormat.channelCountMode = 'explicit';
-        stereoFormat.channelInterpretation = 'speakers';
+        // Keep a 2-channel bus through all processing; the mid/side calculation intentionally splits into mono math lanes, then re-merges to L/R.
+        const stereoFormat = configureStereoNode(context.createGain());
         bandSum.connect(stereoFormat);
         const splitter = context.createChannelSplitter(2);
+        try { splitter.channelCount = 2; } catch (_) {}
+        try { splitter.channelCountMode = 'explicit'; } catch (_) {}
+        splitter.channelInterpretation = 'discrete';
         stereoFormat.connect(splitter);
 
         const midLeft = context.createGain();
@@ -886,30 +943,85 @@
         sideWidth.connect(sideInvert);
 
         const merger = context.createChannelMerger(2);
+        // ChannelMergerNode is the Web Audio exception: each input is mono and its two inputs form the stereo output.
+        try { merger.channelCountMode = 'explicit'; } catch (_) {}
         merger.channelInterpretation = 'discrete';
         midSum.connect(merger, 0, 0);
         midSum.connect(merger, 0, 1);
         sideWidth.connect(merger, 0, 0);
         sideInvert.connect(merger, 0, 1);
 
-        const limiter = context.createDynamicsCompressor();
-        limiter.threshold.value = -1.5;
-        limiter.knee.value = 0;
-        limiter.ratio.value = 20;
-        limiter.attack.value = 0.003;
-        limiter.release.value = 0.085;
-        merger.connect(limiter);
+        // Soft master limiter: it only catches peaks instead of crushing average level.
+        const limiter = configureStereoNode(context.createDynamicsCompressor());
+        limiter.threshold.value = -1.2;
+        limiter.knee.value = 6;
+        limiter.ratio.value = 10;
+        limiter.attack.value = 0.002;
+        limiter.release.value = 0.14;
+        const wetMeter = configureStereoNode(context.createAnalyser());
+        wetMeter.fftSize = 2048;
+        wetMeter.smoothingTimeConstant = 0;
+        merger.connect(wetMeter);
+        const wetMatchGain = configureStereoNode(context.createGain());
+        wetMatchGain.gain.value = 1;
+        merger.connect(wetMatchGain);
+        wetMatchGain.connect(limiter);
 
-        const masterGain = context.createGain();
+        // Complementary gates switch between the processed route and the clean −4 dB reference route.
+        const wetGain = configureStereoNode(context.createGain());
+        wetGain.gain.value = dspEnabled ? 1 : 0;
+        limiter.connect(wetGain);
+        const dryTrim = configureStereoNode(context.createGain());
+        dryTrim.gain.value = dbToGain(-4);
+        inputMixer.connect(dryTrim);
+        const dryMeter = configureStereoNode(context.createAnalyser());
+        dryMeter.fftSize = 2048;
+        dryMeter.smoothingTimeConstant = 0;
+        dryTrim.connect(dryMeter);
+        const dryGain = configureStereoNode(context.createGain());
+        dryGain.gain.value = dspEnabled ? 0 : 1;
+        dryMeter.connect(dryGain);
+        const outputSum = configureStereoNode(context.createGain());
+        wetGain.connect(outputSum);
+        dryGain.connect(outputSum);
+
+        const masterGain = configureStereoNode(context.createGain());
         masterGain.gain.value = Number(volumeSlider.value) / 100;
-        limiter.connect(masterGain);
-        const analyser = context.createAnalyser();
+        outputSum.connect(masterGain);
+        const analyser = configureStereoNode(context.createAnalyser());
         analyser.fftSize = 4096;
         analyser.smoothingTimeConstant = 0.78;
         masterGain.connect(analyser);
+        try { configureStereoNode(context.destination); } catch (_) {}
         analyser.connect(context.destination);
 
-        return { context, source, inputMixer, eqFilters, bassShelf, compressors, bandGains, sideWidth, limiter, masterGain, analyser };
+        // Keep the meter taps active without adding their signal to the audible output.
+        const meterSink = configureStereoNode(context.createGain());
+        meterSink.gain.value = 0;
+        wetMeter.connect(meterSink);
+        dryMeter.connect(meterSink);
+        meterSink.connect(masterGain);
+
+        // Detached filters estimate the maximum combined boost across the actual EQ/shelf response.
+        const headroomProbes = [...eqFilters, airShelf, bassShelf].map(filter => {
+          const probe = context.createBiquadFilter();
+          probe.type = filter.type;
+          probe.frequency.value = filter.frequency.value;
+          probe.Q.value = filter.Q.value;
+          probe.gain.value = 0;
+          return probe;
+        });
+        const headroomFrequencies = new Float32Array(384);
+        const maxProbeHz = Math.min(20000, context.sampleRate * 0.46);
+        for (let i = 0; i < headroomFrequencies.length; i += 1) {
+          headroomFrequencies[i] = 20 * Math.pow(maxProbeHz / 20, i / (headroomFrequencies.length - 1));
+        }
+        const headroomMagnitudes = headroomProbes.map(() => new Float32Array(headroomFrequencies.length));
+        const headroomPhases = headroomProbes.map(() => new Float32Array(headroomFrequencies.length));
+        const wetMeterData = new Float32Array(wetMeter.fftSize);
+        const dryMeterData = new Float32Array(dryMeter.fftSize);
+
+        return { context, source, inputMixer, preGain, eqFilters, airShelf, bassShelf, compressors, bandGains, sideWidth, limiter, wetMatchGain, wetGain, dryGain, dryTrim, masterGain, analyser, wetMeter, dryMeter, wetMeterData, dryMeterData, headroomProbes, headroomFrequencies, headroomMagnitudes, headroomPhases, levelMatchDb: 0 };
       }
 
       async function ensureAudioGraph() {
@@ -929,30 +1041,104 @@
         return audioContext;
       }
 
+      function updateHeadroomCompensation() {
+        if (!graph) {
+          headroomValue.textContent = '−4.0 dB';
+          return;
+        }
+        const boostValues = [...eqValues, Number(airSlider.value), Number(bassSlider.value)];
+        graph.headroomProbes.forEach((probe, index) => {
+          probe.gain.value = boostValues[index] || 0;
+          try {
+            probe.getFrequencyResponse(
+              graph.headroomFrequencies,
+              graph.headroomMagnitudes[index],
+              graph.headroomPhases[index]
+            );
+          } catch (_) {
+            graph.headroomMagnitudes[index].fill(1);
+          }
+        });
+        let peakBoostDb = 0;
+        for (let bin = 0; bin < graph.headroomFrequencies.length; bin += 1) {
+          let combinedDb = 0;
+          for (let filterIndex = 0; filterIndex < graph.headroomProbes.length; filterIndex += 1) {
+            const magnitude = graph.headroomMagnitudes[filterIndex][bin];
+            combinedDb += 20 * Math.log10(Math.max(1e-7, magnitude));
+          }
+          peakBoostDb = Math.max(peakBoostDb, combinedDb);
+        }
+        const compensationDb = Math.min(24, Math.max(0, peakBoostDb));
+        const preEqDb = -4 - compensationDb;
+        setSmooth(graph.preGain.gain, dbToGain(preEqDb), audioContext, 0.08);
+        headroomValue.textContent = `−${Math.abs(preEqDb).toFixed(1)} dB`;
+        headroomValue.title = `Фиксированный запас −4 dB плюс ${compensationDb.toFixed(1)} dB компенсации EQ/Bass/Air`;
+      }
+
+      function updateABLevelMatch() {
+        if (!graph || (!captureActive && (activeAudio !== audio || audio.paused))) return;
+        graph.wetMeter.getFloatTimeDomainData(graph.wetMeterData);
+        graph.dryMeter.getFloatTimeDomainData(graph.dryMeterData);
+        let wetSum = 0;
+        let drySum = 0;
+        for (let i = 0; i < graph.wetMeterData.length; i += 1) {
+          wetSum += graph.wetMeterData[i] * graph.wetMeterData[i];
+          drySum += graph.dryMeterData[i] * graph.dryMeterData[i];
+        }
+        const wetRms = Math.sqrt(wetSum / graph.wetMeterData.length);
+        const dryRms = Math.sqrt(drySum / graph.dryMeterData.length);
+        if (wetRms < 0.0015 || dryRms < 0.0015) return;
+        const measuredDb = 20 * Math.log10(dryRms / wetRms);
+        const boundedDb = Math.max(-3, Math.min(3, measuredDb));
+        graph.levelMatchDb += (boundedDb - graph.levelMatchDb) * 0.18;
+        setSmooth(graph.wetMatchGain.gain, dbToGain(graph.levelMatchDb), audioContext, 0.75);
+      }
+
       function syncDSP() {
         const bass = Number(bassSlider.value);
         const width = Number(widthSlider.value);
         const compression = Number(compressionSlider.value);
-        document.getElementById('bassValue').textContent = `${formatDb(bass)}`;
+        const air = Number(airSlider.value);
+        document.getElementById('bassValue').textContent = formatDb(bass);
         document.getElementById('widthValue').textContent = `${width}%`;
         document.getElementById('compressionValue').textContent = `${compression}%`;
+        airValue.textContent = formatDb(air);
         dspToggle.classList.toggle('off', !dspEnabled);
         dspToggle.setAttribute('aria-pressed', String(dspEnabled));
-        dspToggleText.textContent = dspEnabled ? 'DSP ON' : 'DSP BYPASS';
+        dspToggleText.textContent = dspEnabled ? 'DSP ON' : 'ЧИСТЫЙ BYPASS';
         const archiveDirect = activeAudio === nativeAudio && currentIndex >= 0 && queue[currentIndex] && queue[currentIndex].kind === 'archive';
-        dspState.textContent = archiveDirect ? 'ARCHIVE DIRECT · DSP BYPASSED' : (dspEnabled ? 'PROCESSING ACTIVE' : 'EFFECTS BYPASSED · LIMITER ON');
+        dspToggle.disabled = Boolean(archiveDirect);
+        dspToggle.title = archiveDirect
+          ? 'Archive playback is direct because media CORS can block Web Audio processing.'
+          : (dspEnabled ? 'Сейчас обработанный звук. Нажмите для чистого A/B bypass.' : 'Сейчас чистый звук. Нажмите для DSP ON.');
+        dspToggle.setAttribute('aria-label', `DSP ON / BYPASS (Чистый звук). Сейчас ${dspEnabled ? 'обработанный звук' : 'чистый звук'}${archiveDirect ? '; недоступно для прямого Archive playback' : ''}.`);
+        dspState.textContent = archiveDirect
+          ? 'ARCHIVE DIRECT · DSP BYPASSED'
+          : (dspEnabled ? 'DSP ON · LEVEL-MATCHED A/B' : 'CLEAN BYPASS · LEVEL-MATCHED A/B');
+        peakIndicator.classList.toggle('direct', Boolean(archiveDirect));
+        limiterTag.textContent = archiveDirect
+          ? 'NO LIMITER · DIRECT'
+          : (dspEnabled ? 'SOFT LIMITER · −1.2 dB' : 'CLEAN ROUTE · −4 dB');
+        peakIndicatorText.textContent = archiveDirect
+          ? 'Native direct · no limiter'
+          : (dspEnabled ? 'Soft limiter · on' : 'Clean reference · −4 dB');
         if (!graph) return;
 
-        graph.eqFilters.forEach((filter, index) => setSmooth(filter.gain, dspEnabled ? eqValues[index] : 0));
-        setSmooth(graph.bassShelf.gain, dspEnabled ? bass : 0);
-        setSmooth(graph.sideWidth.gain, dspEnabled ? width / 100 : 1);
-        const amount = dspEnabled ? compression / 100 : 0;
+        // The processing path keeps running behind the selector; the separate dry route is a true effects bypass.
+        graph.eqFilters.forEach((filter, index) => setSmooth(filter.gain, eqValues[index]));
+        setSmooth(graph.airShelf.gain, air);
+        setSmooth(graph.bassShelf.gain, bass);
+        setSmooth(graph.sideWidth.gain, width / 100);
+        const amount = compression / 100;
         const ratios = [5.1, 4.4, 3.7];
         graph.compressors.forEach((compressor, index) => {
           setSmooth(compressor.threshold, -9 - amount * 25 + (index === 1 ? 1 : 0));
           setSmooth(compressor.ratio, 1 + amount * ratios[index]);
         });
+        setSmooth(graph.wetGain.gain, dspEnabled ? 1 : 0, audioContext, 0.012);
+        setSmooth(graph.dryGain.gain, dspEnabled ? 0 : 1, audioContext, 0.012);
         setSmooth(graph.masterGain.gain, Number(volumeSlider.value) / 100);
+        updateHeadroomCompensation();
       }
 
       function getArtwork(track) {
@@ -1234,7 +1420,17 @@
         let pendingSource = null;
         try {
           // Call getDisplayMedia first in the click gesture; start/resume the DSP graph in the same gesture.
-          const streamPromise = navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+          const streamPromise = navigator.mediaDevices.getDisplayMedia({
+            video: true,
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false,
+              channelCount: 2,
+              sampleRate: 48000,
+              latency: 0
+            }
+          });
           const graphReady = ensureAudioGraph().then(context => ({ context }), error => ({ error }));
           stream = await streamPromise;
           const videoTracks = stream.getVideoTracks();
@@ -1251,7 +1447,7 @@
           const audioTrack = audioTracks[0];
           audioTracks.slice(1).forEach(track => track.stop());
           const audioOnlyStream = new MediaStream([audioTrack]);
-          pendingSource = audioContext.createMediaStreamSource(audioOnlyStream);
+          pendingSource = configureStereoNode(audioContext.createMediaStreamSource(audioOnlyStream));
           audio.pause();
           nativeAudio.pause();
           pendingSource.connect(graph.inputMixer);
@@ -1769,6 +1965,7 @@
       bassSlider.addEventListener('input', syncDSP);
       widthSlider.addEventListener('input', syncDSP);
       compressionSlider.addEventListener('input', syncDSP);
+      airSlider.addEventListener('input', syncDSP);
       dspToggle.addEventListener('click', () => {
         dspEnabled = !dspEnabled;
         syncDSP();
@@ -1802,6 +1999,10 @@
 
       function drawVisualizer(time) {
         window.requestAnimationFrame(drawVisualizer);
+        if (time - lastLevelMatchUpdate >= 250) {
+          updateABLevelMatch();
+          lastLevelMatchUpdate = time;
+        }
         if (!canvasContext || !canvasWidth || !canvasHeight) return;
         const ctx = canvasContext;
         const width = canvasWidth;
@@ -1882,6 +2083,6 @@
       window.requestAnimationFrame(drawVisualizer);
     })();
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67a52fb780de3db',t:'MTc5Njg4NTUxOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67a52fb780de3db',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67a6aae19e7fbbd',t:'MTc5Njg4NjQ4OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67a6aae19e7fbbd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
